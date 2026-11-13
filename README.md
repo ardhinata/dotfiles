@@ -18,7 +18,7 @@ Personal dotfiles managed with [Chezmoi](https://chezmoi.io). Secrets are stored
 ## Features
 
 - **Secrets stay encrypted.** SSH keys, API tokens, and sensitive config files are stored as age-encrypted blobs in the source directory. Only a host that holds the matching private key can decrypt them.
-- **Per-machine profiles.** A machine profile (`personal-laptop`, `home`, `office`, …) decides which encrypted secrets and configurations deploy to each host.
+- **Per-machine content.** A common section helper selects machine-specific template sections by hostname, profile, OS, or a default. The profile does not select secrets.
 - **Key discovery is automatic.** Age keys under `.encryption_keys/` are found through glob patterns. No config change is needed when a key is added or removed.
 - **Files skip cleanly when keys are missing.** Encrypted files that the current host cannot decrypt are removed from the apply set. A host without every key still applies what it can.
 - **Secrets enter processes only when needed.** Environment variables for tokens and API keys are encrypted at rest. `shellx` injects them at process launch, so they are not exposed through the shell. `shellx` runs on Python 3 stdlib, with no `pip` and no venv. It uses an opaque on-disk format, JSONC export and import to the chezmoi source tree, and zsh completion. See `dot_shell/helper/.help/` (source-only) for the full design.
@@ -74,6 +74,8 @@ chezmoi init --apply
 ├── .chezmoi.yaml.tmpl      # Chezmoi config template (age, key discovery)
 ├── .chezmoidata.yaml       # Static template data (paths, profile)
 ├── .chezmoiignore          # Templated exclusion rules (decryption checks)
+├── .chezmoitemplates/      # Shared templates (never deployed)
+│   └── section.tmpl        # Identity-section resolver
 ├── .chezmoiversion         # Minimum Chezmoi version: 2.70.4
 ├── .chezmoiscripts/        # Post-apply hooks
 ├── .chezmoiexternals/      # Externally managed trees (zgenom, TPM, themes)
@@ -109,12 +111,13 @@ chezmoi init --apply
 ├── dot_local/share/private_shellx/  # Master key template (0600)
 ├── dot_p10k.zsh            → ~/.p10k.zsh
 ├── dot_shell/              → ~/.shell/
+│   ├── .dot_zshenv.resources/  # Work-laptop secret sections
 │   ├── helper/             # shellx, pinentry wrappers, embeddings proxy
 │   ├── private_store/      # Legacy ejson store (still deployed)
 │   └── zsh/                # Zsh modules and completions
 ├── dot_ssh/                → ~/.ssh/
 ├── dot_zprofile            → ~/.zprofile
-├── dot_zshrc.tmpl          → ~/.zshrc  (per-OS prezto module list)
+├── dot_zshrc.tmpl          → ~/.zshrc  (prezto list; OS split in .dot_zshrc.resources/)
 ├── private_dot_cc-safety-net/  # → ~/.cc-safety-net/ (destructive-command policy)
 ├── private_dot_gnupg/      # → ~/.gnupg/ (gpg and gpg-agent config)
 └── docs/                   # Human-facing docs (how-to guides, plans, reports, post-mortems)
@@ -136,9 +139,10 @@ chezmoi re-encrypt    # Re-encrypt all age files (after adding a recipient)
 ### Machine profiles
 
 `.chezmoidata.yaml` holds a free-form profile name for the machine. The
-`shellx` export header records it. The profile does not select secrets.
-Every secret lives in the shellx store under the same variable name on
-every machine.
+`shellx` export header records it, and the identity section helper uses it
+as the `p_<profile>` group tier. The profile does not select secrets. Every
+secret lives in the shellx store under the same variable name on every
+machine.
 
 ### Shell-wide secret variables
 
@@ -257,6 +261,14 @@ Per-host SSH config fragments are stored as age-encrypted files.
 
 One repository serves many hosts. Each host applies only the secrets it can
 decrypt.
+
+### Identity sections
+
+Machine-specific template content lives in a `.<template>.resources/`
+directory next to the template. The common helper
+`.chezmoitemplates/section.tmpl` selects a resource by hostname, profile, OS,
+or a default. The template keeps only the shared content. See
+[`docs/reports/2026-11-13-identity-section-includes.md`](docs/reports/2026-11-13-identity-section-includes.md).
 
 ### Encryption flow
 
