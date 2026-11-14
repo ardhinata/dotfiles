@@ -21,4 +21,9 @@ Host *
 ## TTY as input. Works in any normal terminal session; does NOT help in a
 ## VSCode tunnel with no local display (the agent still has no TTY to
 ## forward). Workaround for upstream gnupg T6478.
-Match host * exec "gpg-connect-agent updatestartuptty /bye"
+##
+## The exec runs only when GPG_TTY is set. A shell with a terminal exports
+## it (see ~/.shell/zsh/12-gpg.zsh), so the update still runs there. A cron
+## job, an IDE, or a tunnel has no GPG_TTY and no TTY to send, so the
+## command is skipped and ssh starts without the extra shell.
+Match host * exec "test -n \"$GPG_TTY\" && gpg-connect-agent updatestartuptty /bye"
