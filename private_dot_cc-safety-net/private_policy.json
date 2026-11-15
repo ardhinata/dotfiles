@@ -5,7 +5,7 @@
     "overrides": {}
   },
   "workflow": {
-    "worktree_mode": false
+    "worktree_mode": true
   },
   "destructive_command_protection": {
     "enabled": true,
@@ -17,13 +17,24 @@
       "git.restore-unstaged": "off",
       "git.rebase-abort": "off",
       "git.merge-abort": "off",
-      "find.delete": "off"
+      "find.delete": "off",
+      "unshare.user-namespace": "off"
     },
     "allow_paths": []
   },
   "secret_protection": {
     "enabled": true,
-    "overrides": {},
+    "overrides": {
+      "secret.basename.env": "off",
+      "secret.pattern.env-variant": "off",
+      "secret.ext.asc": "off",
+      "secret.ext.p12": "off",
+      "secret.ext.pcap": "off",
+      "secret.ext.pem": "off",
+      "secret.ext.pfx": "off",
+      "secret.ext.pkcs12": "off",
+      "secret.ext-pattern.key": "off"
+    },
     "deny_paths": [],
     "allow_paths": [
       "~/.ssh/config",
