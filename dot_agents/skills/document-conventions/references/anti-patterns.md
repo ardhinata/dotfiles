@@ -171,7 +171,7 @@ This list synthesises findings from:
 - Standard Readme — section order
 - Keep a Changelog — `[Unreleased]`, date format, group ordering
 - Global rules: `web-verification.md`, `project-context.md`,
-  `local-first.md`, `ambiguity-resolution.md`, `long-running-tools.md`,
+  `ambiguity-resolution.md`, `long-running-tools.md`,
   `document-conventions.md`
 - Per-user rules: `~/.agents/rules.personal.d/` (sudo-ask,
   ssh-read-allowlist, ssh-agent-keys-location)

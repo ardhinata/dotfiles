@@ -39,3 +39,14 @@ builtin_box_drawing = true
 [selection]
 save_to_clipboard = true
 
+# Shift+Enter has no distinct encoding by default: Alacritty sends CR for
+# Enter and Shift+Enter alike, and it ignores the xterm modifyOtherKeys
+# request (`CSI > 4 ; 2 m`) that tmux sends out. Only the kitty keyboard
+# protocol is implemented, and that needs the foreground program to enable
+# it. A pane inside tmux cannot enable it through tmux. Send the CSI-u form
+# instead, which tmux parses as S-Enter and which OpenCode maps to
+# shift+return (insert newline).
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001b[13;2u"

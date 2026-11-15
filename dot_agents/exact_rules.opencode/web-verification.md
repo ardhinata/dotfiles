@@ -6,6 +6,10 @@ The web tools on this host, for the shared rule
 - `websearch` — web search. It takes no per-call parameters.
 - `webfetch` — fetch a URL as text, markdown, or HTML.
 
+This host has many model providers configured, so a search is practically
+free. Do not skip a search to save cost. For a host or tooling problem, send
+the search first, then verify the result on this machine.
+
 ## context7 MCP
 
 `context7` is a remote MCP server. It serves the documentation of open-source

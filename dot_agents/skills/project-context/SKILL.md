@@ -84,7 +84,7 @@ The whole point of these files is **hard-earned context an agent would likely mi
 
 ### Phase 0: Investigation
 
-Before drafting or editing anything, gather facts from executable sources of truth. Phase 0 applies the priority from the global `local-first.md` rule (which lists the canonical local-source order — do not duplicate that list here) with a tighter lens: it is the priority used specifically to *build* project context, not to answer a question. Add these Phase-0-only sources on top:
+Before drafting or editing anything, gather facts from executable sources of truth. Phase 0 applies the local-source priority in the global `web-verification.md` rule (which lists the canonical local-source order — do not duplicate that list here) with a tighter lens: it is the priority used specifically to *build* project context, not to answer a question. Add these Phase-0-only sources on top:
 
 - repo-local harness config such as `opencode.json` / `opencode.jsonc`
 - `.agents/docs/` for prior cached research and references

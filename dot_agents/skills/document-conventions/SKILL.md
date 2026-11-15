@@ -217,7 +217,7 @@ These rules are synthesised from:
 - [Software Engineering at Google, ch.10 — Documentation](https://abseil.io/resources/swe-book/html/ch10.html)
 - [Andy Matuschak — Evergreen notes](https://notes.andymatuschak.org/Evergreen_notes)
 - Global rules: `~/.agents/rules/*.md` (web-verification, project-context,
-  local-first, ambiguity-resolution, long-running-tools, document-conventions)
+  ambiguity-resolution, long-running-tools, document-conventions)
   + per-user rules at `~/.agents/rules.personal.d/*.md` (sudo-ask,
   ssh-read-allowlist, ssh-agent-keys-location)
 - Project decision — rule files carry no frontmatter even though skills do

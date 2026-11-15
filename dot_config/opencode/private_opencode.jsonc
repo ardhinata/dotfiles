@@ -19,12 +19,10 @@
     "~/.agents/rules.opencode/*.md",
     "~/.config/opencode/rules/*.md",
   ],
-  // The context7 MCP server serves the current documentation of open-source
-  // apps, services, and frameworks. It stays disabled by default, because a
-  // connected server adds its tool schemas to every request. Set `disabled`
-  // to false when a task clearly benefits from it. The `context7` section in
-  // ~/.agents/rules.opencode/web-verification.md tells the agent to check
-  // this server first.
+
+  // Disable all MCP until it is actually required.
+  // This will save tool defs payload. The saving is small but real, especially
+  // if the MCP is rarely or never used.
   "mcp": {
     "servers": {
       "context7": {
@@ -35,37 +33,12 @@
     },
   },
   "permissions": [
-    {
-      "action": "external_directory",
-      "resource": "~/.local/share/opencode/worktree/**",
-      "effect": "allow",
-    },
-
-    // Destructive shell commands. The action token is `shell`, not `bash`. A
-    // `bash` rule validates against the schema and blocks nothing.
-    //
-    // Only `rm` belongs here. cc-safety-net already blocks `git reset
-    // --hard`, `git clean -fd`, `git push --force`, `git push -f`, `rm -rf /`,
-    // and `rm -rf ~`. One owner per command class.
-    //
-    // Only the catastrophic paths stay here: the filesystem root and the
-    // home directory. Both are blocked by cc-safety-net as well, so these
-    // rules are the backup for a disabled plugin.
-    //
-    // Every other recursive delete is left to cc-safety-net
-    // (`rm.recursive-force-outside-cwd`) and to the personal
-    // `destructive-actions.md` rule. A path outside the working directory
-    // needs the user's approval. A path inside it does not. The temporary
-    // roots `/tmp` and `/var/tmp` count as scratch space.
-    //
-    // The patterns are path-anchored on purpose. The shell scanner pulls
-    // words out of quoted strings, so a looser `*rm -*rf*` also denies any
-    // command whose text merely mentions `rm -rf`, such as a commit message
-    // that documents this rule.
-    //
-    // A bare relative name (`rm -rf build`) is not caught here. It is not
-    // distinguishable from quoted text, so the `destructive-actions.md` rule
-    // covers it.
+    // The action token is `shell`, and a `bash` rule passes schema validation
+    // but blocks nothing. Only `rm` on `/` and `~` stays here. cc-safety-net
+    // and `destructive-actions.md` control the other deletes, such as a bare
+    // relative name. The patterns keep a fixed path on purpose, because the
+    // shell scanner reads words from quoted text. So a loose pattern such as
+    // `*rm -*rf*` denies a commit message that only names `rm -rf`.
     { "action": "shell", "resource": "rm -*rf /", "effect": "deny" },
     { "action": "shell", "resource": "rm -*rf ~*", "effect": "deny" },
     { "action": "shell", "resource": "rm -*fr /", "effect": "deny" },
@@ -76,28 +49,28 @@
     "ignore": [".git/**", "node_modules/**"],
   },
   "formatter": true,
-  // Effort is pinned to `high`. The model defaults to `max`, which costs 48x
-  // the reasoning tokens and 12x the wall clock in one measurement, and 7.7x
-  // and 3.7x in another, for no measured quality gain. `high` is the middle
-  // rung. Change the suffix to `low`, `medium`, `high`, `xhigh`, or `max`.
-  "model": "openrouter/minimax/minimax-m3.1-flash#high",
+  "model": "openrouter/minimax/minimax-m3.1-flash",
   "agents": {
     "title": {
-      // Title generation needs no reasoning. The model exposes a toggle rather
-      // than an effort ladder, so `#none` is the low rung. It is the cheapest
-      // valid variant. `#high` and `#max` also exist.
+      // Disable reasoning for title generation.
       "model": "openrouter/qwen/qwen3.7-flash#none",
     },
   },
-  // Keep the session's prompt cache alive across short pauses. `duration` is
-  // measured from the last real model request, not from the last ping. With
-  // the default 4-minute interval, a 16-minute window pings at minutes 4, 8
-  // and 12; the ping at 12 keeps the provider cache warm for its own TTL
-  // after the window closes. Omitted fields keep their defaults, and the
-  // interval must stay shorter than the duration.
   "warming": {
-    "duration": "16 minutes",
+    "duration": "20 minutes",
   },
+  "compaction": {
+    "auto": false,
+  },
+  "experimental": {
+    "todo": true,
+    "subagent_depth": 2,
+    "image_generate": {
+      "model": "openrouter/bytedance-seed/seedream-5-0-flash"
+    },
+  },
+
+  // Provider-specific options. Always keep this at the bottom since it will massive.
   "providers": {
     // Openrouter-specific provider settings to pin the inference provider to cheapest available
     "openrouter": {
@@ -167,16 +140,6 @@
           },
         },
       },
-    },
-  },
-  "compaction": {
-    "auto": false,
-  },
-  "experimental": {
-    "todo": true,
-    "subagent_depth": 2,
-    "image_generate": {
-      "model": "openrouter/bytedance-seed/seedream-5-0-flash"
     },
   },
 }

@@ -40,7 +40,13 @@ set -g focus-events on
 # kitty/WezTerm CSI-u protocols). Without this, several key combos that
 # Neovim, fzf, and TUI tools rely on are silently swallowed by tmux.
 # Added in tmux 3.4.
-set -s extended-keys on
+#
+# `always` (tmux 3.2+) forces mode 1 on every pane, including panes that
+# never requested extended keys. `on` forwards extended keys only to a pane
+# that asked for a mode. OpenCode asks with the kitty keyboard protocol
+# (`CSI > 5 u`), which tmux does not implement, so under `on` a Shift+Enter
+# reaches the pane as a plain CR and acts as a submit.
+set -s extended-keys always
 
 # Eliminate the (default ~500 ms) delay tmux waits before forwarding an
 # ESC keypress to the application. Neovim handles its own ESC timing, so

@@ -1,52 +1,68 @@
 ---
 name: subagent-routing
-description: Routes each subagent call to a random model-pinned variant, so part of the work runs on the OpenCode Go subscription. Use only when the user asks for random subagent routing, asks for a subagent with a pinned model, or names the `@subagent-routing` skill. The pinned models need the OpenCode Go subscription.
-metadata:
-  opencode/autoinvoke: false
+description: Use before every `subagent` call that does not name a model. Sends low and medium complexity work to one of three flash models at random, and high complexity work to the built-in agent. Needs the OpenCode Go and MiniMax Token Plan subscriptions.
 ---
 
 # Subagent Routing
 
-Roll a number before each `subagent` call. The roll sends part of the work to
-the OpenCode Go subscription.
+Route each `subagent` call through this skill. Pick the agent from the task,
+not from habit.
 
 ## When to use
 
-Use this skill only when the user asks for it:
+Use this skill before each `subagent` call. Skip it only in these cases:
 
-- The user names the skill, for example `@subagent-routing`.
-- The user asks for random subagent routing.
-- The user asks for a subagent that pins its model.
+- The user names the agent, model, or variant for the subagent.
+- The machine has no OpenCode Go or MiniMax Token Plan subscription. Use the
+  built-in `explore` or `general` agents then.
 
-Do not use this skill on your own. This skill replaces a rule that sat in the
-always-on instruction payload. The routing now happens only on request. A
-machine that runs another provider, such as Kiro, keeps the built-in agents.
+High complexity is not a skip. It routes to the built-in agents below.
 
 ## Prerequisites
 
-- The four variants must exist in `~/.config/opencode/agents/`: `explore-glm`,
-  `general-glm`, `explore-ds`, `general-ds`.
-- The pinned models need the OpenCode Go subscription. On a machine without it,
-  use the built-in `explore` and `general` agents.
+- The six flash agents must exist in `~/.config/opencode/agents/`:
+  `explore-glm`, `general-glm`, `explore-ds`, `general-ds`,
+  `explore-minimax`, and `general-minimax`.
+- The GLM and DeepSeek variants need the OpenCode Go subscription.
+- The MiniMax variant needs the MiniMax Token Plan.
+- A machine that runs another provider, such as Kiro, keeps the built-in
+  `explore` and `general` agents.
 
 ## Procedure
 
-1. Run `echo $((RANDOM % 3))` in the shell.
-2. Read the result. The result is 0, 1, or 2.
-3. Choose the subagent from the table.
-4. Start the subagent.
+1. Read the complexity of the task.
+   - Low or medium complexity: editing a file, web research, debugging, or
+     checking a claim against stated facts or external sources.
+   - High complexity: a load-bearing decision, the orchestrator role, or a
+     spawn that the user explicitly asks for.
+2. Use the built-in `explore` or `general` for high complexity, unless the
+   user names another model for it. A built-in agent has no model pin, so it
+   inherits the parent session's model and effort.
+3. For low or medium complexity, run `echo $((RANDOM % 3))` in the shell.
+4. Read the result. The result is 0, 1, or 2.
+5. Choose the flash subagent from the table.
+6. Start the subagent.
 
-| Roll | Search and read work | Multi-step work |
-| --- | --- | --- |
-| 0 | `explore` | `general` |
-| 1 | `explore-glm` | `general-glm` |
-| 2 | `explore-ds` | `general-ds` |
+| Tier | Roll | Search and read work | Multi-step work |
+| --- | --- | --- | --- |
+| flash | 0 | `explore-glm` | `general-glm` |
+| flash | 1 | `explore-ds` | `general-ds` |
+| flash | 2 | `explore-minimax` | `general-minimax` |
+| inherit | none | `explore` | `general` |
 
 ## Notes
 
-- Roll 0 keeps the model of the parent session.
-- Roll 1 uses `opencode-go/glm-5.3-flash` with reasoning effort `high`.
-- Roll 2 uses `opencode-go/deepseek-v4.1-flash` with reasoning effort `high`.
+- The roll spreads the load. A swarm of subagents then draws on three models
+  instead of one.
+- The GLM row uses `opencode-go/glm-5.3-flash` with variant `high`.
+- The DeepSeek row uses `opencode-go/deepseek-v4.1-flash` with variant `high`.
+  The alias resolves to snapshot 1017 or newer.
+- The MiniMax row uses `minimax-coding-plan/MiniMax-M3.1-Flash`. That model
+  has no variants.
+- The high tier uses the inherit row or the model the user names for it, not
+  a flash row.
+- Keep the variant in the agent file. A model passed at spawn time replaces
+  the agent pin, so pass the variant with it, or omit the model.
 - The shell is bash. Each command reads a new value from `$RANDOM`.
 - Roll once for each subagent call. Do not reuse a roll.
-- Use the built-in agent name when the roll is 0. The task decides the column.
+- The task decides the column.
