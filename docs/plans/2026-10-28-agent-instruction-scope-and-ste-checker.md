@@ -128,8 +128,11 @@ part-of-speech rules.
    `gitignore-toptal-api` files no longer name a harness tool. The shared
    `web-verification.md` rule names no tool, and the OpenCode supplement
    lists only `websearch` and `webfetch`.
-6. **Decide where a host-tool bootstrap belongs.** The `ste100` install is
-   host state that nothing in this repo reproduces.
+6. ~~**Decide where a host-tool bootstrap belongs.**~~ Done on 2026-11-15.
+   The chezmoi script `.chezmoiscripts/run_once_install-ste100.sh` installs
+   the CLI and the spaCy model on a new host. It pins the same commit and the
+   same model as the skill, and it does nothing when `ste100 doctor` reports a
+   loaded model.
 7. **Optional.** The `ste100` MCP and LSP servers were not evaluated. The CLI
    is what this setup uses.
 8. **The STE campaign had a narrower scope than it claimed.** It covered

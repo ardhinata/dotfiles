@@ -35,6 +35,7 @@ Personal dotfiles managed with [Chezmoi](https://chezmoi.io). Secrets are stored
 - [Zsh](https://www.zsh.org/)
 - `curl` or `wget`
 - `gpg` (for the SSH agent and key management)
+- `uv` (optional, for the ASD-STE100 second-pass checker)
 
 ## Installation
 

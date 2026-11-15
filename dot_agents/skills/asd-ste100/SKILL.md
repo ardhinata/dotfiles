@@ -252,6 +252,9 @@ uv pip install --python ~/.local/share/uv/tools/asd-ste100-checker/bin/python \
 `ste100 setup` does not work under `uv tool install`, and the spaCy model is not on PyPI. Check the
 installation with `ste100 doctor`.
 
+A new host gets the checker from the chezmoi script `.chezmoiscripts/run_once_install-ste100.sh`. The
+script pins the same commit and the same model, and it does nothing when the checker already works.
+
 Read the output with care. Most `STE-VOCAB-UNAPPROVED` results use the status `not_in_dictionary`.
 That status means the word is not in the STE word list. It is not a rule violation. The status
 `unapproved` means the word is in the list and is not approved. That is a real violation.

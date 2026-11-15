@@ -10,7 +10,11 @@ Maintenance notes for `dot_ssh/`. This file stays in the source tree. `.chezmoii
 | `config.d/encrypted_<name>.<class>.conf.age` | `~/.ssh/config.d/<name>.<class>.conf` | Host fragments, decrypted by chezmoi during apply |
 | `keys/` | `~/.ssh/keys/` | Age-encrypted private keys, decrypted by chezmoi during apply |
 
-The class suffix selects the include group: `single` for one host, `group` for several hosts that share a key or a site, and `general` for settings that apply to every host.
+The class suffix selects the include group.
+
+- `single`: one host.
+- `group`: hosts that share a key or a site.
+- `general`: settings that apply to every host.
 
 ## The agent is gpg-agent
 
@@ -21,7 +25,7 @@ gpgconf --list-dirs agent-ssh-socket   # the socket path
 ssh-add -l                             # the identities the agent offers
 ```
 
-Ask the agent for an identity. Do not read a key file to learn it.
+Ask the agent for an identity. Do not read a key file to learn the identity.
 
 ## House rules
 
@@ -59,7 +63,7 @@ The third column holds the agent keygrip. The `P` field holds the SSH fingerprin
 
 These are three separate passphrases. An empty passphrase stores the key without protection. The agent asks for the passphrase through the pinentry program.
 
-The agent caches each passphrase for a short time, and the cache expires by itself. `gpgconf --reload gpg-agent` re-reads the agent config. `gpgconf --kill gpg-agent` ends the agent, and the next use starts a new agent with an empty cache.
+The agent caches each passphrase for a short time, and the cache expires by itself. `gpgconf --reload gpg-agent` re-reads the agent config. `gpgconf --kill gpg-agent` stops the agent. The next use starts a new agent with an empty cache.
 
 ## Remove a key
 
@@ -67,9 +71,9 @@ The agent caches each passphrase for a short time, and the cache expires by itse
 gpg-connect-agent 'delete_key <keygrip> --force' /bye
 ```
 
-`delete_key` drops the secret key from the agent store. `ssh-add -d` and `ssh-add -D` are unreliable with gpg-agent, because the agent keeps its own copy of the secret key.
+`delete_key` removes the secret key from the agent store. `ssh-add -d` and `ssh-add -D` are unreliable with gpg-agent. The agent keeps its own copy of the secret key.
 
-The key stays visible to the SSH protocol until you remove the entry from `~/.gnupg/sshcontrol`. Prefix the keygrip with `!` to disable it. For an OpenPGP key, clear the attribute instead.
+The key stays visible to the SSH protocol until you remove the entry from `~/.gnupg/sshcontrol`. Prefix the keygrip with `!` to disable the key. For an OpenPGP key, clear the attribute instead.
 
 ```bash
 gpg-connect-agent 'keyattr <keygrip> Use-for-ssh: false' /bye

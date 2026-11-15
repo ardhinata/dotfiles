@@ -92,6 +92,16 @@ owns that check.
 repo is 6,983 B against 19,968 B for the local one, and it is an MCP-only
 playbook: it names 8 MCP tools that are not CLI commands.
 
+## Bootstrap on a new host
+
+The chezmoi script `.chezmoiscripts/run_once_install-ste100.sh` installs the
+CLI and the spaCy model on a new host. It pins the same commit and the same
+model as the install commands above, and it does nothing when
+`ste100 doctor` reports `spacy_model_load: ok`.
+
+The dictionary needs no separate download. It ships inside the package as
+`ste100/dictionary/data/dictionary.json`.
+
 ## Why it matters
 
 The upstream checker covers the two rule families the local script cannot
