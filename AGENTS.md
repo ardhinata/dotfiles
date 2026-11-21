@@ -43,6 +43,7 @@ More than one agent works on this repo. The global rules and skills reach nine h
   - `ruff check dot_shell/helper/`
 - The secret gate runs as a `pre-push` hook in `.githooks/`. A fresh clone activates it once with `git config core.hooksPath .githooks`. Run the full-history audit with:
   - `gitleaks git -c .help/gitleaks.toml --redact -v --log-opts=--all .`
+- **Never aim a *test* apply at `$HOME`.** A `chezmoi apply` meant for a throwaway sandbox once landed on the real home (2026-11-09 post-mortem) because a typo'd `destDir` key was silently ignored. When testing chezmoi behaviour, set `HOME` to a scratch dir and confirm with `chezmoi source-path`. A normal deployment is an ordinary `chezmoi apply` and follows the approval gate in `dot_agents/rules.personal.d/destructive-actions.md`.
 
 ## Boundaries
 ### ✅ Always
@@ -61,7 +62,6 @@ More than one agent works on this repo. The global rules and skills reach nine h
 - Structural changes to the source directory layout
 
 ### 🚫 Never
-- **Never run `chezmoi apply` in this repository.** It wrote the source tree into the live home on 2026-11-09 and destroyed host-specific state: `docs/post-mortem/2026-11-09-sandbox-apply-wrote-to-real-home.md`. Write a managed target from `chezmoi cat <absolute-target-path>` into a temp file in the same directory, then rename the temp file over the target. The rename replaces a symlink instead of following it, so a symlinked target is not truncated. `chezmoi diff` proves the target state.
 - Read or include content from encrypted files. The patterns are listed in `.agents/rules/chezmoi-source-project.md`
 - Commit plaintext secrets, keys, tokens, or credentials
 - Encrypt a file without running `chezmoi re-encrypt` afterwards
