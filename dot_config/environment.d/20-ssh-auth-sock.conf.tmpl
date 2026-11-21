@@ -1,0 +1,12 @@
+# ~/.config/environment.d/20-ssh-auth-sock.conf
+# Read by systemd-environment-d-generator for the systemd user manager.
+# It points SSH_AUTH_SOCK at the SSH socket of gpg-agent, so a program that
+# starts from the desktop can use the key of the agent. The interactive
+# shell sets the same variable in ~/.shell/zsh/12-gpg.zsh.
+#
+# The socket path holds the user ID, so the template reads it from gpgconf
+# instead of hardcoding it.
+{{- $sock := output "bash" "-c" "gpgconf --list-dirs agent-ssh-socket 2>/dev/null || true" | trim -}}
+{{- if $sock }}
+SSH_AUTH_SOCK={{ $sock }}
+{{- end }}
