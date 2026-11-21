@@ -1,0 +1,25 @@
+# gitleaks config for the chezmoi dotfiles source tree.
+#
+# Uses the bundled default rules and allowlists this repo's encrypted
+# payloads. Those are age/PGP ciphertext by design, so they are high-entropy
+# and match generic rules without being a leak. A plaintext secret that sits
+# outside these paths is still reported.
+#
+# Used by .githooks/pre-push and by the on-demand history audit:
+#   gitleaks git -c .help/gitleaks.toml --redact -v .
+
+title = "chezmoi dotfiles"
+
+[extend]
+useDefault = true
+
+# Top-level [allowlist] (not [[allowlists]]) is the form the bundled default
+# config still uses and every 8.x binary accepts.
+[allowlist]
+description = "age/PGP ciphertext is not a secret"
+paths = [
+  '''(^|/)encrypted_[^/]+$''',
+  '''\.age$''',
+  '''(^|/)\.encryption_keys/''',
+  '''(^|/)\.encrypted_data/''',
+]

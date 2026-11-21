@@ -41,6 +41,8 @@ More than one agent works on this repo. The global rules and skills reach nine h
   - `python3 dot_shell/helper/test_shellx.py`
   - `python3 dot_shell/helper/test_embedding_dimensions_proxy.py`
   - `ruff check dot_shell/helper/`
+- The secret gate runs as a `pre-push` hook in `.githooks/`. A fresh clone activates it once with `git config core.hooksPath .githooks`. Run the full-history audit with:
+  - `gitleaks git -c .help/gitleaks.toml --redact -v --log-opts=--all .`
 
 ## Boundaries
 ### ✅ Always
