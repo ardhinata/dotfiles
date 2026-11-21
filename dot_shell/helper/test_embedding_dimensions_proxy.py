@@ -288,5 +288,29 @@ class LoadProviderTest(unittest.TestCase):
             proxy.load_provider()
 
 
+class Ipv4FirstTest(unittest.TestCase):
+    def test_puts_the_ipv4_entries_first(self):
+        infos = [
+            (proxy.socket.AF_INET6, None, None, None, ("2606:4700::1", 443)),
+            (proxy.socket.AF_INET, None, None, None, ("104.18.3.115", 443)),
+            (proxy.socket.AF_INET6, None, None, None, ("2606:4700::2", 443)),
+            (proxy.socket.AF_INET, None, None, None, ("104.18.2.115", 443)),
+        ]
+        self.assertEqual(
+            ["104.18.3.115", "104.18.2.115", "2606:4700::1", "2606:4700::2"],
+            [info[4][0] for info in proxy.ipv4_first(infos)],
+        )
+
+    def test_keeps_the_ipv6_entries_when_there_is_no_ipv4(self):
+        infos = [
+            (proxy.socket.AF_INET6, None, None, None, ("2606:4700::1", 443)),
+            (proxy.socket.AF_INET6, None, None, None, ("2606:4700::2", 443)),
+        ]
+        self.assertEqual(
+            ["2606:4700::1", "2606:4700::2"],
+            [info[4][0] for info in proxy.ipv4_first(infos)],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

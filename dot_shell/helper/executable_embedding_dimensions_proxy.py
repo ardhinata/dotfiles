@@ -34,6 +34,13 @@ latency, and reliability, and shifts traffic away from a pool that answers
 with HTTP 429. SiliconFlow is not in the list. A caller that sends its own
 "provider" field keeps that choice.
 
+A resolver on a host whose IPv6 route is dead hands back AAAA records that
+every connect attempt then waits out, and urllib has no Happy Eyeballs to fall
+back with, so the caller gives up before the first address answers. The proxy
+therefore sorts the addresses of the upstream host so the IPv4 ones come
+first. The sort is stable, so a host whose IPv6 works keeps its order within
+each family and still uses IPv6 when the upstream offers no IPv4 address.
+
 The upstream API key stays with the caller. The caller sends its own
 Authorization header and the proxy forwards that header as it is.
 
@@ -49,6 +56,7 @@ Environment:
 import json
 import os
 import re
+import socket
 import sys
 import urllib.error
 import urllib.request
@@ -82,6 +90,28 @@ def load_provider():
 
 
 PROVIDER = load_provider()
+
+
+def ipv4_first(infos):
+    """Return resolver results with the IPv4 entries ahead of the IPv6 ones.
+
+    The sort is stable, so the order within each family does not change.
+    """
+    return sorted(infos, key=lambda info: info[0] != socket.AF_INET)
+
+
+def prefer_ipv4():
+    """Make this process try IPv4 addresses before IPv6 ones.
+
+    Only the outbound upstream call resolves a name, and a dead IPv6 route on
+    the host would otherwise hang that call until the caller times out.
+    """
+    resolve = socket.getaddrinfo
+
+    def getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        return ipv4_first(resolve(host, port, family, type, proto, flags))
+
+    socket.getaddrinfo = getaddrinfo
 
 
 def path_width(path):
@@ -222,9 +252,11 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    prefer_ipv4()
     print(
         f"[embedding-dimensions-proxy] listening on 127.0.0.1:{PORT} "
-        f"dimensions={DIMENSIONS} provider={json.dumps(PROVIDER)} upstream={UPSTREAM}",
+        f"dimensions={DIMENSIONS} provider={json.dumps(PROVIDER)} "
+        f"ipv4_first=True upstream={UPSTREAM}",
         file=sys.stderr,
         flush=True,
     )
