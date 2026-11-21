@@ -74,6 +74,25 @@ Smartcard keys are added implicitly. Do not list them.
 If `SSH_AUTH_SOCK` points at an OpenSSH agent, this file does not apply. The
 `gpg` and `gpgconf` commands have no effect on that host.
 
+## GUI programs need the variable
+
+A program that starts from the application menu inherits the environment of
+the desktop session. The session needs `SSH_AUTH_SOCK`. A program without the
+variable cannot use the key of the agent.
+
+On this host the file `~/.config/environment.d/20-ssh-auth-sock.conf` gives
+the variable to the systemd user manager. The manager reads the file at
+login, so a new login is needed after a change of the file.
+
+An interactive shell sets the variable for its child processes. Start such a
+program from a shell until the next login.
+
+Check the variable of the session with:
+
+```bash
+systemctl --user show-environment | grep SSH_AUTH_SOCK
+```
+
 ## Key selection
 
 `~/.gnupg/sshcontrol` decides which keys the agent exposes to the SSH
