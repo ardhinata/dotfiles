@@ -8,8 +8,8 @@ read carefully.
 - Authoring or updating a README, doc page, ADR, RFC, CHANGELOG entry,
   docstring, `AGENTS.md` draft, knowledge-cache entry, or plan under
   `docs/plans/`.
-- Authoring or updating a file under `~/.agents/rules/`,
-  `~/.agents/rules.personal.d/`, or `~/.agents/skills/<name>/`.
+- Authoring or updating a file under `~/.agents/rules/` or
+  `~/.agents/skills/<name>/`.
 - Writing a non-trivial commit message or PR description.
 - Writing an assistant reply longer than 150 words. Scan it, do not rewrite
   it.

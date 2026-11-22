@@ -21,10 +21,10 @@ the rule **on**. The live policy has those protections disabled.
 The repo `opencode.jsonc` also drops four `rm` deny patterns
 (`rm -*rf ./*`, `rm -*rf ../*`, `rm -*fr ./*`, `rm -*fr ../*`) and keeps
 only the root and home cases. The comment in the file says the rest is
-left to cc-safety-net and to the personal `destructive-actions.md` rule.
+left to cc-safety-net and to the `approval-gates.md` rule.
 
 So after the apply, `rm -rf` inside the working directory is not blocked
-by the OpenCode permission layer any more. The personal rule still asks
+by the OpenCode permission layer any more. The shared rule still asks
 for approval. This is a deliberate design choice in the repo, not a
 mistake, but it is a real reduction in the guard.
 

@@ -172,6 +172,4 @@ This list synthesises findings from:
 - Keep a Changelog — `[Unreleased]`, date format, group ordering
 - Global rules: `web-verification.md`, `project-context.md`,
   `ambiguity-resolution.md`, `long-running-tools.md`,
-  `document-conventions.md`
-- Per-user rules: `~/.agents/rules.personal.d/` (sudo-ask,
-  ssh-read-allowlist, ssh-agent-keys-location)
+  `document-conventions.md`, `approval-gates.md`, `ssh-keys.md`

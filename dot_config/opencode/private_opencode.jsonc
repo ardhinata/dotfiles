@@ -15,7 +15,6 @@
   ],
   "instructions": [
     "~/.agents/rules/*.md",
-    "~/.agents/rules.personal.d/*.md",
     "~/.agents/rules.opencode/*.md",
     "~/.config/opencode/rules/*.md",
   ],
@@ -35,7 +34,7 @@
   "permissions": [
     // The action token is `shell`, and a `bash` rule passes schema validation
     // but blocks nothing. Only `rm` on `/` and `~` stays here. cc-safety-net
-    // and `destructive-actions.md` control the other deletes, such as a bare
+    // and `approval-gates.md` control the other deletes, such as a bare
     // relative name. The patterns keep a fixed path on purpose, because the
     // shell scanner reads words from quoted text. So a loose pattern such as
     // `*rm -*rf*` denies a commit message that only names `rm -rf`.

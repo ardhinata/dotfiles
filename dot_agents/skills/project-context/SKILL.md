@@ -72,7 +72,7 @@ Surface a suggestion when any of the following is true:
 - User asks to create, fix, or review a `.gitignore`
 - A vendor-specific directory is found at the project root (`.kiro/`, `.claude/`, `.opencode/`, `.cursor/`, `.aider/`, `.windsurf/`, `.continue/`)
 
-`AGENTS.md`, the harness's global rules, and registered `instructions` files load at session start as a shared token budget. Project-level `AGENTS.md` should target ~40–80 lines, with a hard ceiling of 150 lines. Deeper subsystem knowledge belongs in the harness's skills (on-demand) or in `docs/`. The global rules in `~/.agents/rules/` and `~/.agents/rules.personal.d/` are per-session overhead managed separately and do not compete with this budget.
+`AGENTS.md`, the harness's global rules, and registered `instructions` files load at session start as a shared token budget. Project-level `AGENTS.md` should target ~40–80 lines, with a hard ceiling of 150 lines. Deeper subsystem knowledge belongs in the harness's skills (on-demand) or in `docs/`. The global rules in `~/.agents/rules/` are per-session overhead managed separately and do not compete with this budget.
 
 The whole point of these files is **hard-earned context an agent would likely miss without help**. Every line should answer: "Would an agent get this wrong without it?" If not, leave it out. Note the cost: repository context files raise inference cost >20%. They do not reliably improve task success versus no context. The effect holds for human-written and LLM-generated files alike (Gloaguen and others, arXiv:2602.11988). So curation — not volume, and not authorship — is what makes an `AGENTS.md` worth keeping.
 
@@ -154,7 +154,7 @@ vendor config.
 
 ### Phase 4: Rules and skills integration
 
-Keep harness-specific content in `.agents/<vendor>/` (or `.<vendor>/` if not yet unified), not in `AGENTS.md`. Add a pointer rule for deep docs. Ensure the harness config lists `~/.agents/rules/*.md` and `~/.agents/rules.personal.d/*.md` under `instructions`. Create skills for reusable domain patterns (custom build pipelines, proprietary protocols, specialized test setups).
+Keep harness-specific content in `.agents/<vendor>/` (or `.<vendor>/` if not yet unified), not in `AGENTS.md`. Add a pointer rule for deep docs. Ensure the harness config lists `~/.agents/rules/*.md` under `instructions`. Create skills for reusable domain patterns (custom build pipelines, proprietary protocols, specialized test setups).
 
 ## AGENTS.md template
 

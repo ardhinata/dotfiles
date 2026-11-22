@@ -41,6 +41,6 @@ zstyle ':prezto:module:gpg' loaded 'yes'
 # tool does not read this file: it runs a fresh non-interactive bash, where
 # NOMATCH does not exist. This does NOT touch syntax (`[[ ]]`, process
 # substitution, arrays) or builtins — see
-# ~/.agents/rules.personal.d/zsh-emulate-fallback.md for the per-command
+# ~/.agents/rules/zsh-emulate-fallback.md for the per-command
 # `bash -c` escape when those diverge.
 unsetopt NOMATCH

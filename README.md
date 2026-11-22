@@ -90,7 +90,6 @@ chezmoi init --apply
 ├── dot_agents/             # Global agent tree → ~/.agents/
 │   ├── exact_rules/        # Shared rules → ~/.agents/rules/
 │   ├── exact_rules.opencode/  # OpenCode-only rules
-│   ├── rules.personal.d/   # Personal rules
 │   └── skills/             # Global skills → ~/.agents/skills/
 │
 ├── .encrypted_data/        # Source-only secret data

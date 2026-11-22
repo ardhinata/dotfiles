@@ -161,7 +161,7 @@ untouched:
    - `ssh … 'cd && chezmoi apply --dry-run'`
    - `ssh … 'cd && chezmoi apply'`
    - Re-add SSH keys to gpg-agent: `ssh-add` (no flag — gpg-agent ignores
-     `-t`; see `~/.agents/rules.personal.d/ssh-agent-keys-location.md`).
+     `-t`; see `~/.agents/rules/ssh-keys.md`).
 6. **Restore gpg keyring state** if needed: copy `~/.gnupg/` back from the
    backup if the project source is missing fingerprints or trust entries for
    keys the user wants to keep.

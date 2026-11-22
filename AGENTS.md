@@ -43,7 +43,7 @@ More than one agent works on this repo. The global rules and skills reach nine h
   - `ruff check dot_shell/helper/`
 - The secret gate runs as a `pre-push` hook in `.githooks/`. A fresh clone activates it once with `git config core.hooksPath .githooks`. Run the full-history audit with:
   - `gitleaks git -c .help/gitleaks.toml --redact -v --log-opts=--all .`
-- **Never aim a *test* apply at `$HOME`.** A `chezmoi apply` meant for a throwaway sandbox once landed on the real home (2026-11-09 post-mortem) because a typo'd `destDir` key was silently ignored. When testing chezmoi behaviour, set `HOME` to a scratch dir and confirm with `chezmoi source-path`. A normal deployment is an ordinary `chezmoi apply` and follows the approval gate in `dot_agents/rules.personal.d/destructive-actions.md`.
+- **Never aim a *test* apply at `$HOME`.** A `chezmoi apply` meant for a throwaway sandbox once landed on the real home (2026-11-09 post-mortem) because a typo'd `destDir` key was silently ignored. When testing chezmoi behaviour, set `HOME` to a scratch dir and confirm with `chezmoi source-path`. A normal deployment is an ordinary `chezmoi apply` and follows the approval gate in `dot_agents/exact_rules/approval-gates.md`.
 
 ## Boundaries
 ### ✅ Always
@@ -85,4 +85,4 @@ More than one agent works on this repo. The global rules and skills reach nine h
 - **Knowledge cache convention + required `README.md` index**: `.agents/docs/cache/README.md` (full spec: `dot_agents/skills/project-context/references/knowledge-cache.md`)
 - **Canonical on-disk project layout** (`.agents/`, `.tmp/` subroles, knowledge cache, vendor unification): `dot_agents/skills/project-layout/SKILL.md` (deployed to `~/.agents/skills/project-layout/`)
 - **Local chezmoi/sprig documentation**: `.help/DOCS_MAP.md` (which doc answers which question), `.help/QUIRKS.md` (observed template quirks)
-- **Personal rules** (sudo-ask, ssh-read-allowlist, …): `dot_agents/rules.personal.d/` (deployed to `~/.agents/rules.personal.d/`)
+- **Global rules** (approval gates, SSH keys, scoped searches, …): `dot_agents/exact_rules/` (deployed to `~/.agents/rules/`)
