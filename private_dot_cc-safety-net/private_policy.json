@@ -39,7 +39,9 @@
     "allow_paths": [
       "~/.ssh/config",
       "~/.ssh/config.d/",
-      "~/.ssh/agent-keys"
+      "~/.ssh/agent-keys",
+      "~/.ssh/known_hosts",
+      "~/.ssh/known_hosts.d/"
     ]
   },
   "audit": {

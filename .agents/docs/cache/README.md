@@ -44,6 +44,7 @@ skill or rule file, with the cache entry as the evidence behind it.
 | [aft-embedding](aft-embedding/README.md) | The AFT semantic lane, the embedding-dimensions proxy, the build knobs, the per-caller width in the endpoint URL, and the measured effect of vector width | 3 |
 | [asd-ste100](asd-ste100/README.md) | The upstream ASD-STE100 checker: capabilities and install path | 1 |
 | [document-conventions](document-conventions/README.md) | Which document rules are standard, and which citations were wrong | 1 |
+| [minimax-plan](minimax-plan/README.md) | MiniMax plan prices and quota windows, versus OpenRouter BYOK and its metrics | 1 |
 | [opencode-harness](opencode-harness/README.md) | How the OpenCode harness and its plugins behave | 2 |
 | [pinentry](pinentry/README.md) | gpg-agent's pinentry extension point, the wrapper pattern, and the macOS backend options | 2 |
 | [shellx-security](shellx-security/README.md) | The shellx store: how the master secret is held and what protects it | 1 |

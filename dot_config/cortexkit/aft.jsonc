@@ -31,7 +31,7 @@
   // fresh diagnostics with the result. The default is false, so diagnostics
   // arrive only when the agent asks for them.
   "lsp": {
-    "diagnostics_on_edit": true
+    "diagnostics_on_edit": true,
   },
 
   "semantic": {
@@ -94,4 +94,18 @@
     // changing it needs no re-embed.
     "max_batch_size": 80,
   },
+  "memory": "lean",
+  "format_on_edit": true,
+  "revision_reads": false,
+  "validate_on_edit": "syntax",
+  "search": {
+    "rerank": {
+      "backend": "remote",
+      "model": "mongodb/rerank-3-lite",
+      "endpoint": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_OPENCODE_INDEX",
+      "top_n": 50,
+      "timeout_ms": 2000
+    }
+  }
 }

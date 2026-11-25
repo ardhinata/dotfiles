@@ -92,6 +92,22 @@ changed at that time.
 The trigger is an open question. A host that reports an IPv6 address and a
 default route does not prove that IPv6 works.
 
+### The trigger was found on 2026-11-21
+
+The router of the site rebooted at 2026-11-20 21:51 UTC. The provider gave
+the site a new IPv6 prefix at that moment. The router can only send IPv6
+traffic whose source address belongs to the prefix that it holds now, so it
+dropped the traffic of every client that still used an address of the old
+prefix. The clients kept that address, because the advertisement carried the
+lifetime of the lease of the provider, which is 3 days.
+
+The record of that fault, with every measurement, is in the general
+notebook, in the repository `agentic/general`, at
+`docs/reports/2026-11-21-ipv6-outage-after-prefix-change/`.
+
+The advertisement of the router was shortened on 2026-11-21. The fault is
+bounded to minutes now. The full fix is still open.
+
 ## Detection
 
 A user report. No alert fired. The proxy logged errors for hours that nobody
@@ -214,7 +230,7 @@ applies only.
 | Log an upstream timeout as its own line, not only as a `BrokenPipeError` traceback | detect | P1 | the agent | this document |
 | Narrow the `chezmoi apply` ban to test applies | other | P1 | the agent | done, `AGENTS.md` |
 | Add a proxy self-check that reports upstream reachability | detect | P2 | the agent | this document |
-| Fix IPv6 at the router or record that this host has no working IPv6 | mitigate | P2 | the dotfiles maintainer | this document |
+| Fix IPv6 at the router or record that this host has no working IPv6 | mitigate | P2 | the dotfiles maintainer | partly done on 2026-11-21, the advertisement of the router was shortened. The full fix is open. The case is in the general notebook |
 | Report a retained down-flag as a distinct message from a fresh timeout | detect | P2 | the AFT upstream maintainers | this document |
 
 ## See also

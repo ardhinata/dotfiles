@@ -1,5 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/cortexkit/magic-context/master/assets/magic-context.schema.json",
+  "cache_ttl": {
+    "default": "16m",
+  },
   "historian": {
     "opencode": {
       "model": {
@@ -11,26 +14,25 @@
         { "model": "opencode-go/glm-5.3-flash", "variant": "low" },
       ],
     },
-    "two_pass": true,
   },
   "dreamer": {
     // All daily tasks share the 03:00 slot. A missed slot stays due and the
     // dreamer catches it up on the next session, so one hour means one
     // background chain per session instead of one chain per hour.
     "tasks": {
-      "map-memories":         { "schedule": "0 3 * * *" },
+      "map-memories": { "schedule": "0 3 * * *" },
       // Every 2 days. The gate for verify does not self limit, so a daily slot
       // runs a tool loop every night while the project holds memories.
-      "verify":               { "schedule": "0 3 */2 * *" },
-      "verify-broad":         { "schedule": "0 3 * * 0" },
-      "curate":               { "schedule": "0 3 * * 0" },
-      "classify-memories":    { "schedule": "0 3 * * *" },
-      "compress-cues":        { "schedule": "0 3 * * *" },
-      "retrospective":         { "schedule": "0 3 * * *" },
+      "verify": { "schedule": "0 3 */2 * *" },
+      "verify-broad": { "schedule": "0 3 * * 0" },
+      "curate": { "schedule": "0 3 * * 0" },
+      "classify-memories": { "schedule": "0 3 * * *" },
+      "compress-cues": { "schedule": "0 3 * * *" },
+      "retrospective": { "schedule": "0 3 * * *" },
       "evaluate-smart-notes": { "schedule": "0 3 * * *" },
       "review-user-memories": { "schedule": "0 3 * * *" },
-      "promote-primers":      { "schedule": "0 3 * * *" },
-      "refresh-primers":      { "schedule": "0 3 * * *" }
+      "promote-primers": { "schedule": "0 3 * * *" },
+      "refresh-primers": { "schedule": "0 3 * * *" },
     },
     "opencode": {
       "model": {
@@ -99,8 +101,16 @@
     // dilution.
     "max_input_tokens": 480,
   },
+  "rerank": {
+    "backend": "remote",
+    "model": "mongodb/rerank-3-lite",
+    "endpoint": "https://openrouter.ai/api/v1",
+    "api_key": "{env:OPENROUTER_API_OPENCODE_INDEX}",
+    "top_n": 20,
+    "timeout_ms": 2000
+  },
   "caveman_text_compression": {
-    "enabled": true,
+    "enabled": false,
     "min_chars": 500,
   },
 }

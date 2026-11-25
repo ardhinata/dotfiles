@@ -19,11 +19,11 @@ a key".
 
 ## Read allowlist
 
-Only `~/.ssh/config`, `~/.ssh/config.d/`, and `~/.ssh/agent-keys/` may be
-read. Every other path under `~/.ssh/` is secret, including
-`authorized_keys`, `known_hosts`, private keys (`id_*`, `*.pem`, `keys/`),
-their `.pub` siblings, agent sockets, and CA files. Do not list `~/.ssh/` as
-a first step before deciding what to read.
+Only `~/.ssh/config`, `~/.ssh/config.d/`, `~/.ssh/agent-keys/`,
+`~/.ssh/known_hosts`, and `~/.ssh/known_hosts.d/` may be read. Every other
+path under `~/.ssh/` is secret, including `authorized_keys`, private keys
+(`id_*`, `*.pem`, `keys/`), their `.pub` siblings, agent sockets, and CA
+files. Do not list `~/.ssh/` as a first step before deciding what to read.
 
 ## The agent
 

@@ -17,23 +17,6 @@ question.
 Search the current working directory. One call is enough. If the answer is
 almost certainly in this project, do not widen.
 
-## Named escalation
-
-Target a known global location by its exact path, never its parent:
-
-| Looking for | Target |
-|---|---|
-| Global agent config, rules, skills | `~/.agents/` and the harness config directory |
-| gpg-agent config | `~/.gnupg/gpg-agent.conf`, `~/.gnupg/gpg.conf` (files, not the directory) |
-| SSH config | `~/.ssh/config`, `~/.ssh/config.d/` |
-| Shell history | `~/.zsh_history` |
-
-Run one bounded call per directory. If the scope is unclear, ask which scope
-instead of widening.
-
-Never recurse into sealed trees: `~/.gnupg/private-keys-v1.d/`,
-`~/.password-store/`, `~/.local/share/keyring/`, age-encrypted data dirs.
-
 ## Stop
 
 If the search finds nothing in the named scope, report "not found in <scope>"
