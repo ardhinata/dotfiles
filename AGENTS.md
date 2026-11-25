@@ -86,3 +86,4 @@ More than one agent works on this repo. The global rules and skills reach nine h
 - **Canonical on-disk project layout** (`.agents/`, `.tmp/` subroles, knowledge cache, vendor unification): `dot_agents/skills/project-layout/SKILL.md` (deployed to `~/.agents/skills/project-layout/`)
 - **Local chezmoi/sprig documentation**: `.help/DOCS_MAP.md` (which doc answers which question), `.help/QUIRKS.md` (observed template quirks)
 - **Global rules** (approval gates, SSH keys, scoped searches, …): `dot_agents/exact_rules/` (deployed to `~/.agents/rules/`)
+- **AFT ignore rules** (which files AFT indexes, and the `.aftignore` recipes that re-include one): `dot_agents/skills/aft-ignore-rules/SKILL.md` (deployed to `~/.agents/skills/aft-ignore-rules/`)
