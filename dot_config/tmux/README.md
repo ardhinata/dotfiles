@@ -23,8 +23,9 @@ deferred, so future-you can revisit them with full context.
 ## 1. Conventions
 
 - **Prefix**: `C-a` is the primary prefix. `C-b` is bound as
-  `prefix2` (tmux 3.0+) so muscle memory from default tmux and GNU
-  Screen both work. Both prefixes accept the same follow-up keys.
+  `prefix2` (an option since tmux 1.6) so muscle memory from default
+  tmux and GNU Screen both work. Both prefixes accept the same follow-up
+  keys.
 - **Send-prefix**: `C-a C-a` sends a literal `C-a` to the application
   inside the focused pane (useful when an editor or TUI expects `C-a`
   as a binding).
@@ -246,6 +247,16 @@ a shell script (e.g. `~/.local/bin/tmux-layout-quad`) and bind to
 
 ## 11. Change Log
 
+- **2026-11-30** — Fixed the `prefix r` reload binding: it now sources
+  the literal `~/.config/tmux/tmux.conf` (the `#{config_files}` form
+  silently loaded nothing). Pointed the TPM auto-install guard at
+  `~/.config/tmux/plugins/` (TPM's real install path under XDG).
+  Replaced the `Tc`/`extkeys` feature entries with one
+  `xterm*:RGB:sync:extkeys` entry using the real `sync` feature.
+  Corrected the load-order claim (the XDG file loads after
+  `~/.tmux.conf`) and the version notes (`extended-keys` 3.2/3.2a,
+  `set-clipboard on` 2.6, `prefix2` 1.6), and the source filename
+  (`.tmpl` since the 2026-11-03 portability change).
 - **2026-08-30** — Added `prefix2 C-b`, `set-clipboard on`,
   mnemonic `|` / `-` splits (with `%` / `"` retained), uppercase
   `H/J/K/L` pane swap, copy-mode `V` / `C-v`, `P` paste, `C-h` / `C-l`
