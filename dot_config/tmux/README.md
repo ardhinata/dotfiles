@@ -5,11 +5,12 @@ description: Personal tmux configuration — what each option does, the rational
 # tmux Configuration
 
 This directory holds the personal `tmux.conf`. It is chezmoi-managed from
-`dot_config/tmux/tmux.conf` and rendered to `~/.config/tmux/tmux.conf`,
-which tmux 3.2+ loads automatically (ahead of `~/.tmux.conf`).
+`dot_config/tmux/tmux.conf.tmpl` and rendered to `~/.config/tmux/tmux.conf`.
+tmux 3.2+ loads `/etc/tmux.conf`, then `~/.tmux.conf`, then the XDG
+locations, so this file loads last.
 
-Reload after any edit with `prefix r` (the `bind r` line at the bottom
-of the file).
+Reload after any edit with `prefix r` (the `bind r` line before the plugin
+section).
 
 The file is heavily commented — every non-trivial option or binding has a
 short comment explaining what it does and why. This README is the
@@ -24,11 +25,11 @@ deferred, so future-you can revisit them with full context.
 - **Prefix**: `C-a` is the primary prefix. `C-b` is bound as
   `prefix2` (tmux 3.0+) so muscle memory from default tmux and GNU
   Screen both work. Both prefixes accept the same follow-up keys.
-- **Send-prefix**: `C-a a` sends a literal `C-a` to the application
+- **Send-prefix**: `C-a C-a` sends a literal `C-a` to the application
   inside the focused pane (useful when an editor or TUI expects `C-a`
   as a binding).
 - **Reload**: `prefix r` reloads the config in-place from
-  `#{config_files}`.
+  `~/.config/tmux/tmux.conf`.
 - **Install plugins**: First launch on a fresh chezmoi-managed machine
   installs TPM plugins automatically (see §6). After that, `prefix I`
   (capital I) installs new ones and `prefix U` upgrades them.
@@ -43,10 +44,10 @@ deferred, so future-you can revisit them with full context.
 | `set-clipboard` | `on` (3.2+) | Pass OSC 52 through tmux; remote yanks reach the local clipboard |
 | `mouse` | `on` | Click-to-focus panes, drag-to-resize, wheel scroll |
 | `focus-events` | `on` | Forward focus gained/lost for Neovim `FocusGained/FocusLost` |
-| `extended-keys` | `on` (3.4+) | Pass Shift+Arrow / Ctrl+Arrow / CSI-u |
+| `extended-keys` | `always` (3.2a) | Force extended keys on every pane (3.2 option) |
 | `escape-time` | `0` | No ESC delay → instant Neovim mode switch |
 | `default-terminal` | `tmux-256color` | Modern terminfo inside tmux |
-| `terminal-features` | `,xterm*:RGB,Tc` | Truecolor + synchronized output (CSI 2026) |
+| `terminal-features` | `xterm*:RGB:sync:extkeys` | Truecolor + synchronized output (CSI 2026) |
 | `history-limit` | `50000` | Deep scrollback for long compile / `git log` runs |
 | `base-index` / `pane-base-index` | `1` | 1-indexed windows and panes |
 | `renumber-windows` | `on` | Surviving windows renumber after a kill |
@@ -102,8 +103,8 @@ the direction key repeatedly to push a pane several positions.
 | `v` in copy mode | Begin selection (vi visual mode) |
 | `V` in copy mode | Line selection (vi capital-V) |
 | `C-v` in copy mode | Rectangular / block selection toggle |
-| `y` in copy mode | Yank selection, exit copy mode, pipe to `wl-copy` |
-| Mouse drag end in copy mode | Same: pipe to `wl-copy` |
+| `y` in copy mode | Yank selection, exit copy mode, pipe to `wl-copy` (Linux) or `pbcopy` (macOS) |
+| Mouse drag end in copy mode | Same: pipe to the platform tool |
 | `prefix P` | Paste last buffer (no copy mode) |
 
 Clipboards:
@@ -111,9 +112,9 @@ Clipboards:
 - **OSC 52 path**: `set-clipboard on` lets Neovim 0.10+ (`vim.g.clipboard='osc52'`),
   kitty, and Alacritty reach the local clipboard through tmux without
   any external tool. Works over SSH.
-- **`wl-copy` path**: The manual bindings above cover non-OSC-52 apps
-  and shell output on Wayland. On X11, swap `wl-copy` for
-  `xclip -selection clipboard`.
+- **External tool path**: the manual bindings cover non-OSC-52 apps and
+  shell output. The template pipes to `wl-copy` on Wayland and `pbcopy`
+  on macOS. On X11, swap `wl-copy` for `xclip -selection clipboard`.
 
 ## 7. Status Bar
 
@@ -134,10 +135,12 @@ still works without them.
 
 ## 8. Plugin Manager (TPM)
 
-TPM is installed via chezmoi externals (`.chezmoiexternals/tpm.yaml`)
-and bootstraps the plugin list below on the first `tmux` launch thanks
-to the `if "test ! -d ~/.tmux/plugins/tmux-resurrect"` guard just
-before the `run` line.
+TPM is installed via chezmoi externals (`.chezmoiexternals/tpm.yaml`) into
+`~/.tmux/plugins/tpm`. When the XDG config exists, TPM installs the plugins
+under `~/.config/tmux/plugins/` (it sets `TMUX_PLUGIN_MANAGER_PATH`
+itself). The list below bootstraps on the first `tmux` launch thanks to the
+`if "test ! -d ~/.config/tmux/plugins/tmux-resurrect"` guard just before
+the `run` line.
 
 | Plugin | Role |
 |---|---|
@@ -153,8 +156,8 @@ before the `run` line.
 ## 9. References
 
 - `man tmux` — the source of truth for every option and binding.
-- [tmux 3.2 changelog](https://github.com/tmux/tmux/blob/3.2/CHANGES) —
-  `set-clipboard` introduced here.
+- [tmux 2.6 changelog](https://github.com/tmux/tmux/blob/2.6/CHANGES) —
+  three-state `set-clipboard` introduced here.
 - [tmux 3.6 changelog](https://github.com/tmux/tmux/blob/3.6/CHANGES) —
   per-pane scrollbars introduced here.
 - [christoomey/vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator)

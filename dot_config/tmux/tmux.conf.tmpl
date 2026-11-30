@@ -2,9 +2,10 @@
 # ==========================================
 # TMUX CONFIGURATION
 # ==========================================
-# Managed via Chezmoi (source: dot_config/tmux/tmux.conf).
-# Renders to ~/.config/tmux/tmux.conf — tmux's preferred XDG location
-# since version 3.2; tmux loads it automatically ahead of ~/.tmux.conf.
+# Managed via Chezmoi (source: dot_config/tmux/tmux.conf.tmpl).
+# Renders to ~/.config/tmux/tmux.conf (XDG support since tmux 3.2).
+# tmux loads /etc/tmux.conf, ~/.tmux.conf, then the XDG locations, so
+# this file loads last and its values win.
 # Convention: every line below has a comment explaining its purpose and
 # the option name + value so the file can be skimmed without consulting
 # `man tmux`. Grouped into themed sections.
@@ -14,7 +15,8 @@
 # ==========================================
 # Two prefixes are bound so muscle memory from both GNU Screen (C-a) and
 # stock tmux (C-b) work without remapping. C-a is the primary prefix;
-# C-b is exposed as a secondary prefix via `prefix2` (tmux 3.0+), which
+# C-b is exposed as a secondary prefix via `prefix2` (an option since
+# tmux 1.6), which
 # keeps the primary binding intact and accepts the same follow-up keys.
 unbind C-b
 set -g prefix C-a
@@ -39,7 +41,7 @@ set -g focus-events on
 # Pass through extended key sequences (Shift+Arrow, Ctrl+Arrow, modern
 # kitty/WezTerm CSI-u protocols). Without this, several key combos that
 # Neovim, fzf, and TUI tools rely on are silently swallowed by tmux.
-# Added in tmux 3.4.
+# Added in tmux 3.2; the `always` value in 3.2a.
 #
 # `always` (tmux 3.2+) forces mode 1 on every pane, including panes that
 # never requested extended keys. `on` forwards extended keys only to a pane
@@ -57,7 +59,7 @@ set -sg escape-time 0
 # applications can write directly to the local clipboard. Pairs with
 # Neovim's `vim.g.clipboard = 'osc52'` and Alacritty's built-in OSC 52
 # handler. Works over SSH: yank in Neovim on the remote → paste locally.
-# Added in tmux 3.2.
+# The three-state `on` form dates from tmux 2.6.
 set -s set-clipboard on
 
 # `tmux-256color` is a tmux-specific terminfo that advertises the
@@ -66,11 +68,11 @@ set -s set-clipboard on
 # truecolor (24-bit) escape sequences inside the pane, which TUI tools
 # such as Neovim (:set termguicolors), ls --color, and bat require.
 set -g default-terminal "tmux-256color"
-# Append `Tc` so tmux advertises the synchronized-output (mode 2026) capability
-# to programs inside the pane. Btop, helix, lazygit, fzf, and any TUI that
-# issues CSI ? 2026 h/l around its frame buffer relies on this to avoid
-# half-drawn braille/box-drawing cells during high-frequency redraws.
-set-option -as terminal-features ",xterm*:RGB,Tc,extkeys"
+# `sync` is the feature name for synchronized output (mode 2026).
+# Programs that bracket their frame buffer with CSI ? 2026 h/l — btop,
+# helix, lazygit, fzf — rely on it to avoid half-drawn cells during
+# fast redraws. Features ride on one pattern, separated by colons:
+set-option -as terminal-features "xterm*:RGB:sync:extkeys"
 
 # ==========================================
 # WINDOW & PANE INDEXING
@@ -259,14 +261,14 @@ set -g pane-scrollbars-position right
 # UTILITIES
 # ==========================================
 # Reload this configuration on Prefix + r.
-# - `#{config_files}` is a tmux format variable that expands to the
-#   actual path tmux loaded (usually ~/.tmux.conf on chezmoi-managed
-#   systems), so the binding keeps working if the file is relocated.
-# - `-q` suppresses the "no such file" error if the format ever
-#   expands to a stale path.
+# - The path is literal on purpose. `source-file` expands formats only
+#   with -F, and `#{config_files}` expands to one comma-joined string of
+#   candidate paths, so the format form silently loads nothing while
+#   -q hides the error. A literal path cannot fail here.
+# - `-q` suppresses the "no such file" error if the file is ever absent.
 # - `display "..."` pops a one-line confirmation message.
 unbind r
-bind r source-file -q "#{config_files}" \; display "Config reloaded!"
+bind r source-file -q ~/.config/tmux/tmux.conf \; display "Config reloaded!"
 
 # ==========================================
 # PLUGIN MANAGER (TPM)
@@ -299,12 +301,15 @@ set -g @plugin 'tmux-plugins/tmux-prefix-highlight'
 # auto-disables itself on hosts without a battery (servers, VMs), so it
 # is safe to leave loaded everywhere.
 set -g @plugin 'tmux-plugins/tmux-battery'
-# Auto-install plugins on first launch. The check looks for the
-# resurrect plugin directory; if it is missing, TPM is asked to fetch
-# every plugin declared above. On subsequent launches the directory
-# exists and the check is skipped, so the cost is paid exactly once.
-# Lives just before the `run` line so the manual `prefix I` step after
-# a fresh `chezmoi apply` is no longer needed.
-if "test ! -d ~/.tmux/plugins/tmux-resurrect" \
+# Auto-install plugins on first launch. TPM keeps its own clone at
+# ~/.tmux/plugins/tpm (via the chezmoi external), but it installs the
+# plugins under ~/.config/tmux/plugins/ when the XDG tmux.conf exists —
+# it sets TMUX_PLUGIN_MANAGER_PATH itself. The check looks there: if the
+# resurrect directory is missing, TPM fetches every plugin declared
+# above. On later launches the directory exists and the check is
+# skipped, so the cost is paid exactly once. Lives just before the
+# `run` line so the manual `prefix I` step after a fresh `chezmoi
+# apply` is no longer needed.
+if "test ! -d ~/.config/tmux/plugins/tmux-resurrect" \
    "run '~/.tmux/plugins/tpm/bin/install_plugins'"
 run '~/.tmux/plugins/tpm/tpm'
