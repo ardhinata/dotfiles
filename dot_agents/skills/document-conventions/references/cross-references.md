@@ -48,13 +48,13 @@ See [decision matrix](decision-matrix.md) for the quick view.
 ### File path with line number — for code citations
 
 ```markdown
-The fix is in `dot_shell/helper/executable_shellx:506`.
+The fix is in `dot_shell/helper/executable_shellx:506` (as of `4f2c1d0`).
 ```
 
 Or, when the path needs to be a clickable link:
 
 ```markdown
-[`executable_shellx:506`](../../../../dot_shell/helper/executable_shellx.tmpl#L506)
+[`executable_shellx:506`](../../../../dot_shell/helper/executable_shellx.tmpl#L506) (as of `4f2c1d0`)
 ```
 
 **Rules:**
@@ -69,6 +69,27 @@ Or, when the path needs to be a clickable link:
 - **Do not paste the code** into the doc unless the snippet is itself
    the answer. Cite. Do not reproduce.
 
+### Pin a citation to a commit
+
+A line number moves. A rebase, a squash merge, or an insertion above the
+line shifts it, and the reader lands on unrelated code. Any fact that can
+change — a line number, a code path, a config value, a quoted output —
+needs an anchor, so the reader can see the tree it came from:
+
+```markdown
+The fix is in `dot_shell/helper/executable_shellx:506` (as of `4f2c1d0`).
+```
+
+**Rules:**
+
+- Cite a short SHA from a branch that will not be rewritten — the merged
+  base branch or a tag. A feature-branch SHA can become unreachable after
+  a rebase.
+- A fact that cannot change — a released CHANGELOG entry, a frozen spec,
+  a date — needs no anchor.
+- When you update the cited line, update the SHA in the same edit. A stale
+  anchor is worse than none: it claims the line was verified.
+
 ## When to use which form
 
 | Link target | Form |
@@ -79,8 +100,8 @@ Or, when the path needs to be a clickable link:
 | Doc deep in repo | `[the project-context skill](../../project-context/SKILL.md)` |
 | Skill reference in same skill | ``[references/X.md](references/X.md)`` |
 | Web spec / paper / blog | absolute URL |
-| Code citation (chezmoi source) | `path:line` (not a clickable link) |
-| Code citation (rendered target) | `~/.path:line` only when the agent cannot use the source path |
+| Code citation (chezmoi source) | `path:line` (as of `SHA`), not a clickable link |
+| Code citation (rendered target) | `~/.path:line` (as of `SHA`) only when the agent cannot use the source path |
 | Sibling cache entry | `./YYYY-MM-DD-<other>.md` (relative within the cache topic dir) |
 
 ## Anchors
@@ -197,6 +218,9 @@ path. Path stability across trees is not guaranteed.
 5. **Linking from one scratchpad to another ephemeral note.** Scratch
    is per-worktree. Cross-references break on destroy. Reference durable
    content (the knowledge cache, project-tracked docs) instead.
+6. **A line citation with no commit anchor.** `file:506` is a promise
+   about today's tree. Add the anchor (`` as of `4f2c1d0` ``) or the
+   promise breaks at the next rebase.
 
 ## Tooling
 

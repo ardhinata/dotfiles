@@ -165,6 +165,10 @@ otherwise:
 9. **No secrets.** Tokens, private keys, fingerprints, passwords, and
    recovery phrases never go in docs. If a finding requires mentioning
    one, point to the encrypted file and stop.
+10. **Anchor a citation to a commit.** A `path:line` citation or quoted
+    output is true only for the tree you read. Cite a short SHA from a
+    branch that will not be rewritten: `file:506` (as of `4f2c1d0`). See
+    [cross-references.md § Pin a citation to a commit](references/cross-references.md#pin-a-citation-to-a-commit).
 
 ## Filename and frontmatter
 

@@ -51,12 +51,11 @@
   "model": "minimax-coding-plan/MiniMax-M3.1-Flash",
   "agents": {
     "title": {
-      // Disable reasoning for title generation.
-      "model": "openrouter/qwen/qwen3.7-flash#none",
+      "model": "openrouter/thinkingmachines/inkling-2-mini",
     },
   },
   "warming": {
-    "duration": "16 minutes",
+    "duration": "13 minutes",
     "interval": "4 minutes",
   },
   "compaction": {
