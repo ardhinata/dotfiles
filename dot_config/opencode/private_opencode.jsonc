@@ -54,10 +54,9 @@
       "model": "openrouter/thinkingmachines/inkling-2-mini",
     },
   },
-  "warming": {
-    "duration": "13 minutes",
-    "interval": "4 minutes",
-  },
+  // Keep-alive requests for idle sessions. Off: they spend provider tokens to
+  // hold a prompt cache and compete with real requests.
+  "warming": false,
   "compaction": {
     "auto": false,
   },
