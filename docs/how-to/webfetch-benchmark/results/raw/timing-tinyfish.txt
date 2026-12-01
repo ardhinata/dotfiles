@@ -1,0 +1,30 @@
+
+real	0m1.766s
+user	0m0.281s
+sys	0m0.048s
+   exit=0
+
+real	0m1.873s
+user	0m0.313s
+sys	0m0.058s
+   exit=0
+
+real	0m2.325s
+user	0m0.307s
+sys	0m0.059s
+   exit=0
+
+real	0m2.823s
+user	0m0.318s
+sys	0m0.061s
+   exit=0
+
+real	0m1.518s
+user	0m0.298s
+sys	0m0.053s
+   exit=0
+
+real	0m1.213s
+user	0m0.319s
+sys	0m0.067s
+   exit=0
