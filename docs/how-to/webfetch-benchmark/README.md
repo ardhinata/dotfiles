@@ -1,0 +1,26 @@
+# docs/how-to/webfetch-benchmark/
+
+A benchmark kit for tools that fetch a URL and return text. It compares any
+fetch tool against the native OpenCode `webfetch` baseline with one shared
+methodology.
+
+| File | Holds |
+|---|---|
+| [methodology.md](methodology.md) | The repeatable procedure: targets, protocol, scoring, fairness rules. |
+| [ground-truth.md](ground-truth.md) | Five must-appear excerpts per target URL, plus structure probes. |
+| [results/](results/) | One results file per tool, dated. |
+
+## How to test a new tool
+
+1. Read [methodology.md](methodology.md) and follow the protocol.
+2. Check each output against [ground-truth.md](ground-truth.md).
+3. Write `results/<YYYY-MM-DD>-<tool-slug>.md` with the scoring table.
+
+## Results
+
+| Date | Tool | Mean score (0–5) | Mean coverage (n/30) | Result file |
+|------|------|------------------|----------------------|-------------|
+| 2026-12-01 | native OpenCode webfetch | 2.5 | 25 | [results/2026-12-01-webfetch-native.md](results/2026-12-01-webfetch-native.md) |
+
+OpenWrt now runs the Anubis JS challenge, so no plain-HTTP fetch tool reads
+it. See the results file.
