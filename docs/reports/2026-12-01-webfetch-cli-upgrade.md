@@ -109,3 +109,20 @@ added:
    `~/.agents/skills/web-fetch/`): signal → action table for incomplete
    results, raw CLI recipes for all harnesses, costs, anti-patterns. It
    registered in OpenCode live, no restart.
+
+### Final decision (same day, supersedes the hybrid)
+
+The user will write a unified fetch CLI that bridges all providers behind
+one command. The plugin tool therefore became dead weight with a short
+future, and the chain logic belongs in that CLI, not in a plugin. The
+plugin (`fetch` and `summarize_url` tools) was removed from the source tree
+and from `~/.config/opencode/plugins/`; the server log confirms it no
+longer loads. What remains is skill + router only:
+
+`dot_agents/skills/web-fetch/SKILL.md` now routes fetches across the raw
+CLIs (tinyfish / firecrawl / tavily / jina / parallel) with the
+signal → command table, and its Sources section names the planned unified
+CLI. When that CLI lands, the skill's recipe section is the only part to
+update. The plugin-API findings (Schema.Literals enum form, content-only
+model visibility, tail truncation) stay valid for future plugin work and
+live in the project memory and this report.

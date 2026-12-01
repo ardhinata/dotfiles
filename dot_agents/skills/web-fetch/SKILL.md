@@ -1,13 +1,13 @@
 ---
 name: web-fetch
-description: Escalate a web fetch that returned incomplete content — challenge pages, missing sections, collapsed code tabs, or JavaScript-only pages. Covers the OpenCode fetch tool's backend parameter and the tinyfish, firecrawl, tavily, jina, and parallel CLI recipes, with per-site strengths from the 2026-12-01 benchmark.
+description: Route a web fetch across the installed fetch CLIs when the default fetch returned incomplete content — challenge pages, missing sections, collapsed code tabs, or JavaScript-only pages. Covers the tinyfish, firecrawl, tavily, jina, and parallel CLI recipes, with per-site strengths from the 2026-12-01 benchmark.
 ---
 
-# Web fetch escalation
+# Web fetch routing
 
-The default fetch path (OpenCode `fetch` tool, else native `webfetch`) covers
-most pages. Load this skill when a fetch result is not good enough and you
-must pick a different extractor on purpose.
+The default fetch (native `webfetch`, or the harness equivalent) is fine for
+server-rendered pages. Load this skill when a fetch result is not good
+enough and you must pick a different extractor on purpose.
 
 ## When to load
 
@@ -16,31 +16,29 @@ must pick a different extractor on purpose.
 - The page needs JavaScript rendering and the result is a nav shell.
 - You need a short digest and do not need the full text.
 
-## The OpenCode fetch tool path
+## Routing procedure
 
-The `fetch` tool walks TinyFish → Firecrawl → Tavily on its own. The first
-content line names the backend that answered, for example `backend: tinyfish`.
-Read that line before you judge the content.
+1. Server-rendered page, text intact, junk is tolerable: keep the default
+   fetch. Do not escalate for cleanliness alone.
+2. Result matches a signal below: run the one CLI the signal names, through
+   the shell tool, with the recipes at the bottom.
+3. Result is still wrong in a different way: run one different CLI. Do not
+   loop. Two different extractors failing means the page class is the
+   problem, not the tool. Say so to the user.
+4. Every CLI failed, or the result is a challenge page again: report a
+   bot-protected page. Stop.
 
-1. Suspect a bad extractor, not a bad page: call `fetch` again with `backend`
-   set to one of `tinyfish`, `firecrawl`, `tavily`. A forced backend does not
-   fall through. Its failure tells you the cause instead of hiding it.
-2. Still not enough: run the raw CLI recipes below through the shell tool.
-3. The tool threw "every fetch backend failed": the page is bot-protected.
-   Say so to the user. Do not retry the chain.
+## Signal → command
 
-## Signal → action
-
-| Signal in the result | Action |
+| Signal in the result | Run |
 |---|---|
-| Challenge page, 1 KB or less, "Making sure you're not a bot" | The chain already passed it to Firecrawl/Tavily. If it reached you, fetch with `backend: "firecrawl"`. |
-| First line says `backend: tinyfish` and a section is missing | Fetch again with `backend: "firecrawl"`. TinyFish lost one SparkFun section in the benchmark; Firecrawl keeps full length. |
-| Code tabs collapsed into one line (Strands-style docs) | Fetch again with `backend: "tinyfish"`. It is the only extractor that keeps tab fences. |
-| Nav shell or empty browser table (MDN-style SPA) | Fetch again with `backend: "tinyfish"`. It fully renders the MDN SPA. |
-| Need a ~1 KB answer, not the page | `summarize_url` (Parallel). Never for full text. |
-| Every backend failed | Report a bot-protected page. Stop. |
+| Challenge page, 1 KB or less, "Making sure you're not a bot" | `firecrawl scrape` (or `tvly extract`). Both pass Anubis. |
+| A section of the article is missing | `firecrawl scrape`. It keeps full page length. |
+| Code tabs collapsed into one line (Strands-style docs) | `tinyfish fetch content get`. It is the only extractor that keeps tab fences. |
+| Nav shell or empty browser table (MDN-style SPA) | `tinyfish fetch content get`. It fully renders the MDN SPA. |
+| Need a ~1 KB answer, not the page | `parallel-cli fetch --full-content`. Digest only, never for full text. |
 
-## Raw CLI recipes (any harness, this machine)
+## Raw CLI recipes (this machine)
 
 ```sh
 # TinyFish: free on the Hobby plan, renders JS, best structure keeper.
@@ -75,11 +73,13 @@ Anubis page returns the same challenge page. Proven twice in the benchmark.
 
 - Do not use jina for code pages. It strips code fences on 3 of 6 benchmark pages.
 - Do not use parallel when the full document matters. It condenses every page to about 1.2 KB server-side.
-- Do not retry the same backend on a challenge page. Change the backend or stop.
+- Do not retry the same CLI on a challenge page. Change the CLI or stop.
 - Do not trust a clean-looking short page. A tiny result can be a challenge page that passed the size check.
+- Do not tune per-URL flags before the default command fails once. The benchmark scores came from defaults.
 
 ## Sources
 
 Benchmark kit and scores: `docs/how-to/webfetch-benchmark/` in the dotfiles
-repo. Decision and live verification:
-`docs/reports/2026-12-01-webfetch-cli-upgrade.md`.
+repo. Decision history: `docs/reports/2026-12-01-webfetch-cli-upgrade.md`.
+Planned: a unified bridge CLI will replace the per-CLI recipes in this
+skill. Until it exists, the commands above are the interface.
