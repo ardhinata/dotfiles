@@ -25,6 +25,7 @@ methodology.
 | 2026-12-01 | parallel-cli (Parallel AI) | 1.0 | 5 | [results/2026-12-01-parallel-cli.md](results/2026-12-01-parallel-cli.md) |
 | 2026-12-01 | tavily CLI v1.0.2 | 4.2 | 29 | [results/2026-12-01-tavily-cli.md](results/2026-12-01-tavily-cli.md) |
 | 2026-12-01 | tinyfish CLI v0.59.0 | 3.7 | 24 | [results/2026-12-01-tinyfish.md](results/2026-12-01-tinyfish.md) |
+| 2026-12-01 | jina CLI v0.1.0 | 2.5 | 22 | [results/2026-12-01-jina.md](results/2026-12-01-jina.md) |
 
 OpenWrt now runs the Anubis JS challenge, so no plain-HTTP fetch tool reads
 it. See the results file.
