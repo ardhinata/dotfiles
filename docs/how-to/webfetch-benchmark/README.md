@@ -29,3 +29,37 @@ methodology.
 
 OpenWrt now runs the Anubis JS challenge, so no plain-HTTP fetch tool reads
 it. See the results file.
+
+## Suite summary (2026-12-01)
+
+Six tools, one methodology, six target pages. Ranked by mean score:
+
+| Rank | Tool | Mean | Strong point | Weak point |
+|------|------|------|--------------|------------|
+| 1 | Tavily CLI | 4.2 | Full clean pages, 0.64 s mean, no junk | No JS rendering, shared tab-collapse defect |
+| 2 | Firecrawl CLI | 3.8 | Passes Anubis, renders JS, strips chrome | Tab snippets collapse, banner junk on MDN |
+| 3 | TinyFish CLI | 3.7 | Only tool that fully renders the MDN SPA | Blocked by Anubis, one SparkFun section lost |
+| 4 | webfetch (OpenCode) | 2.5 | Never loses article text on static pages | No JS, no main-content extraction |
+| 4 | Jina CLI | 2.5 | Clean prose, zero junk | Strips code fences, rewrites MDN text, blocked by Anubis |
+| 6 | parallel-cli | 1.0 | Fast answers from the page | Server-side ~1.2 KB condensing of every page |
+
+Findings that hold across the suite:
+
+1. **Anubis decides the OpenWrt row.** Only Firecrawl and Tavily passed
+   the proof-of-work challenge. webfetch, Jina, and TinyFish received the
+   loading challenge, Parallel received the deny page.
+2. **MDN needs JS.** TinyFish rendered the SPA fully (5/5) and Firecrawl
+   rendered it with chrome (4/5). The other tools read the SPA as nav
+   chrome or a partial page.
+3. **Multi-language tab snippets collapse everywhere.** webfetch,
+   Firecrawl, Tavily, and Jina all run the Strands tab variants together
+   into one line. TinyFish keeps the surrounding code fences.
+4. **Junk is a solved problem in the paid tools.** Only Firecrawl (MDN
+   banner, footer links) and webfetch (no extraction) show meaningful
+   chrome.
+5. **Cost recording stays uneven.** Firecrawl bills one credit per
+   scrape, TinyFish lists $0.001 per URL ($0 on the Hobby plan). Tavily,
+   Jina, and Parallel show no usage readout in their CLIs.
+
+Next tool test: follow [methodology.md](methodology.md) and add one row to
+the results table above.
