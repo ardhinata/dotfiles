@@ -35,9 +35,10 @@ Add a new URL by giving it a class and five excerpts in ground-truth.md.
    - the fetch status: `full`, `partial`, `blocked` (challenge or paywall),
      `empty`, or `error`.
 3. Check the five excerpts of each URL against the output. Match = the excerpt
-   appears as a substring after three normalizations: collapse runs of
-   whitespace, replace each markdown link `[text](url)` with `text`, and drop
-   backslash escapes. Case and punctuation matter. Record `n/5`.
+   appears as a substring after four normalizations: collapse runs of
+   whitespace, replace each markdown link `[text](url)` with `text`, drop
+   backslash escapes, and drop `*` bold or italic markers. Case and
+   punctuation matter. Record `n/5`.
 4. Junk scan on the output. Count occurrences of each junk signal:
    navigation crumbs, cookie or newsletter banners, script or style residue,
    repeated sidebar text, image URLs left as bare links, truncated sections.
