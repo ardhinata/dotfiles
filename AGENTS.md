@@ -41,6 +41,7 @@ More than one agent works on this repo. The global rules and skills reach nine h
   - `python3 dot_shell/helper/test_shellx.py`
   - `python3 dot_shell/helper/test_embedding_dimensions_proxy.py`
   - `ruff check dot_shell/helper/`
+- After a change under `dot_shell/env/`, run `bash .shell_helper/test_shellx_env.sh`
 - The secret gate runs as a `pre-push` hook in `.githooks/`. A fresh clone activates it once with `git config core.hooksPath .githooks`. Run the full-history audit with:
   - `gitleaks git -c .help/gitleaks.toml --redact -v --log-opts=--all .`
 - **Never aim a *test* apply at `$HOME`.** A `chezmoi apply` meant for a throwaway sandbox once landed on the real home (2026-11-09 post-mortem) because a typo'd `destDir` key was silently ignored. When testing chezmoi behaviour, set `HOME` to a scratch dir and confirm with `chezmoi source-path`. A normal deployment is an ordinary `chezmoi apply` and follows the approval gate in `dot_agents/exact_rules/approval-gates.md`.

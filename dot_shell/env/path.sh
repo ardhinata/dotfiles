@@ -81,3 +81,10 @@ for _p in \
 done
 unset _p
 export PATH
+
+# The API keys from the shellx store. Sourced from here so that every shell
+# gets them: the zsh startup files, the bash startup file, and every
+# non-interactive bash through $BASH_ENV.
+if [ -r "$HOME/.shell/env/shellx-env.sh" ]; then
+	. "$HOME/.shell/env/shellx-env.sh"
+fi

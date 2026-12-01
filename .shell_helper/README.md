@@ -62,6 +62,22 @@ the ignore pattern misses the real target and `chezmoi apply` dies on the
 undecryptable file. Run `bash .shell_helper/test_check_decrypt.sh` to check it
 against the source tree.
 
+### `test_shellx_env.sh`
+
+Tests `dot_shell/env/shellx-env.sh`, the loader that exports the API keys from
+the shellx store into every shell. It builds a fake home with a fake `shellx`
+helper, so the real store is never touched.
+
+**Usage:**
+
+```
+bash .shell_helper/test_shellx_env.sh
+```
+
+It covers the store that has the name, the store without it (silent, no
+value), a broken store, a value that is already in the environment, the
+xtrace leak, and zsh.
+
 ### `backup_targets.sh`
 
 Copies the live targets that a `chezmoi apply` would change, so the apply can

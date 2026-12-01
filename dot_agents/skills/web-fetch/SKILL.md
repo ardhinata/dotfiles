@@ -54,8 +54,8 @@ firecrawl scrape <url>
 # Tavily: passes Anubis, fastest, cleanest markdown.
 tvly extract --format markdown <url>
 
-# Jina: clean prose only. Strips code fences. Needs the key per run.
-eval "$(shellx env JINA_API_KEY)" && jina read <url>
+# Jina: clean prose only. Strips code fences. The key is in the environment.
+jina read <url>
 ```
 
 `tinyfish` and `jina` cannot pass Anubis. A retry with the same command on an
