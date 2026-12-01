@@ -1,13 +1,13 @@
 ---
 name: web-fetch
-description: Route a web fetch across the installed fetch CLIs when the default fetch returned incomplete content — challenge pages, missing sections, collapsed code tabs, or JavaScript-only pages. Covers the tinyfish, firecrawl, tavily, jina, and parallel CLI recipes, with per-site strengths from the 2026-12-01 benchmark.
+description: Fetch web pages with the installed fetch CLIs — check a CLI first before falling back to the native webfetch. Covers the tinyfish, firecrawl, tavily, jina, and parallel CLI recipes and a signal table for failing results.
 ---
 
 # Web fetch routing
 
-The default fetch (native `webfetch`, or the harness equivalent) is fine for
-server-rendered pages. Load this skill when a fetch result is not good
-enough and you must pick a different extractor on purpose.
+The native `webfetch` (or the harness equivalent) is the weak fallback:
+benchmark 2.5/5 — no main-content extraction, no JavaScript rendering, no
+Anubis support. Run a fetch CLI first. This skill routes the choice.
 
 ## When to load
 
@@ -18,14 +18,16 @@ enough and you must pick a different extractor on purpose.
 
 ## Routing procedure
 
-1. Server-rendered page, text intact, junk is tolerable: keep the default
-   fetch. Do not escalate for cleanliness alone.
-2. Result matches a signal below: run the one CLI the signal names, through
+1. Check the CLI first: run `tinyfish fetch content get --format markdown
+   <url>` (recipe at the bottom). It is $0 on the Hobby plan and beat the
+   native fetch on 4 of 5 benchmark pages.
+2. No fetch CLI installed, or tinyfish is down: use the native `webfetch`.
+3. Result matches a signal below: run the one CLI the signal names, through
    the shell tool, with the recipes at the bottom.
-3. Result is still wrong in a different way: run one different CLI. Do not
+4. Result is still wrong in a different way: run one different CLI. Do not
    loop. Two different extractors failing means the page class is the
    problem, not the tool. Say so to the user.
-4. Every CLI failed, or the result is a challenge page again: report a
+5. Every CLI failed, or the result is a challenge page again: report a
    bot-protected page. Stop.
 
 ## Signal → command

@@ -10,23 +10,10 @@ This host has many model providers configured, so a search is practically
 free. Do not skip a search to save cost. For a host or tooling problem, send
 the search first, then verify the result on this machine.
 
-## context7 MCP
+## Web page fetches
 
-`context7` is a remote MCP server. It serves the documentation of open-source
-apps, services, and frameworks. The pages are always up to date, and the
-server returns the version that the project uses.
-
-The server is disabled by default in `~/.config/opencode/opencode.jsonc`,
-under `mcp.servers.context7.disabled`. A disabled server adds no tool schemas
-to a request, so it costs nothing.
-
-Check it before you use `websearch` or `webfetch` for the documentation of a
-framework or a service.
-
-- The server is on. Use the `context7` tools. They give version-specific
-  documentation and code examples.
-- The server is off. Say in one line that it is off. The user turns it on
-  when the task clearly benefits from it. The flag lives in the chezmoi
-  source file `dot_config/opencode/private_opencode.jsonc`, so a change
-  there needs a `chezmoi apply` to reach the target. Then use `websearch`
-  or `webfetch`.
+Check the CLI first: `webfetch` is the weak default (no main-content
+extraction, no JavaScript rendering, no Anubis support). For any web page
+fetch, load the `web-fetch` skill (`~/.agents/skills/web-fetch/`) and run its
+first recipe, `tinyfish fetch content get --format markdown <url>`, before
+touching `webfetch`. Use `webfetch` only when no fetch CLI is installed.
