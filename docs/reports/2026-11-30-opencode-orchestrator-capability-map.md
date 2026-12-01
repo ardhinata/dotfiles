@@ -292,5 +292,6 @@ one verdict. The session then created its own next-round automation.
 ## Related
 
 - [The `/automation` command](2026-11-30-opencode-automation-command.md)
+- [The verification pass and complement](2026-12-01-opencode-orchestrator-complement.md)
 - `.agents/docs/cache/opencode-harness/2026-11-30-orchestrator-capability-map.md`
 - `docs/reports/2026-11-07-subagent-memory-orchestrator-handback.md`

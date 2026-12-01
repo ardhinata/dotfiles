@@ -174,4 +174,5 @@ The isolated HOME matters for one reason. The release build of the harness keeps
 
 - Core source: `/tmp/opencode/oc-src`, tag `v2.4.3`
 - Command list on the live host: `GET /api/command`
+- [The verification pass and complement](2026-12-01-opencode-orchestrator-complement.md)
 - Related report: `docs/reports/2026-11-07-subagent-memory-orchestrator-handback.md`
