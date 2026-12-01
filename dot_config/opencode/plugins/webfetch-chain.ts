@@ -53,22 +53,31 @@ export default Plugin.define({
         description:
           "Fetch a URL and return the page as markdown with navigation chrome stripped. " +
           "Preferred over webfetch: it renders JavaScript, passes anti-bot challenges such as Anubis, " +
-          "and keeps code fences and tables intact. It walks TinyFish → Firecrawl → Tavily and " +
-          "reports the backend that answered.",
-        input: Schema.Struct({ url: Schema.String }),
+          "and keeps code fences and tables intact. It walks TinyFish → Firecrawl → Tavily and the " +
+          "first content line names the backend that answered. When a result is incomplete " +
+          "(missing section, collapsed code tabs), call again with backend set to force a different extractor.",
+        input: Schema.Struct({
+          url: Schema.String,
+          backend: Schema.optional(Schema.Literals(["tinyfish", "firecrawl", "tavily"])),
+        }),
         output: Schema.Struct({ backend: Schema.String, url: Schema.String, bytes: Schema.Number }),
-        execute: async ({ url }) => {
+        execute: async ({ url, backend: forced }) => {
+          const hops = forced ? CHAIN.filter((hop) => hop.name === forced) : CHAIN
           let backend = ""
           let text = ""
-          let reason = "every backend returned nothing"
-          for (const hop of CHAIN) {
+          let reason = forced ? "it returned nothing" : "every backend returned nothing"
+          for (const hop of hops) {
             text = hop.text(await run(hop.name, hop.argv(url)))
             backend = hop.name
             if (!blocked(text)) break
             if (text.trim().length > 0) reason = `${hop.name} hit a bot wall`
           }
           if (blocked(text)) {
-            throw new Error(`${url}: every fetch backend failed (last: ${backend}, ${reason}). The page is likely bot-protected.`)
+            throw new Error(
+              forced
+                ? `${url}: backend ${forced} failed (${reason}). Pass a different backend, or omit it for the full chain.`
+                : `${url}: every fetch backend failed (last: ${backend}, ${reason}). The page is likely bot-protected.`,
+            )
           }
           // The model reads content only, and large outputs get truncated from
           // the tail, so the backend marker rides at the top: it tells the agent

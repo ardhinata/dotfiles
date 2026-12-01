@@ -80,3 +80,32 @@ Two live lessons shaped the code:
   usage readout.
 - Native `webfetch` stays installed; the new tool's description steers agents
   to `fetch` first. Removing webfetch would need a config edit for no gain.
+
+## Addendum (same day): hybrid escalation design
+
+A design review compared the plugin tool against skill + instruction routing
+(teaching the agent to run the CLIs itself). The two fail in opposite places:
+
+- The plugin automates the mechanical decisions (empty → next hop, bot-wall
+  marker → next hop) but cannot judge content quality. When a result is
+  incomplete but not blocked (TinyFish lost a SparkFun section, tab collapse
+  on Strands), the agent could not force a different extractor — a re-call
+  ran the same fixed chain.
+- A skill gives the agent judgment on incomplete results and makes novel
+  failures (auth expiry, credit exhaustion) visible, but the happy path
+  stops being free: routing turns per fetch, raw CLI output in context, and
+  the skill must load to matter.
+
+Decision (user choice): hybrid. Kept the plugin as the default path and
+added:
+
+1. `backend` parameter on `fetch` (`tinyfish` / `firecrawl` / `tavily`). A
+   forced backend does not fall through; its failure reports the cause. One
+   live bug found and fixed: the host's multi-value enum is
+   `Schema.Literals([...])`, not `Schema.Literal("a", "b")` — the latter
+   validated only the first value. Verified live on MDN: forced tinyfish and
+   forced firecrawl both returned content.
+2. `dot_agents/skills/web-fetch/SKILL.md` (deployed to
+   `~/.agents/skills/web-fetch/`): signal → action table for incomplete
+   results, raw CLI recipes for all harnesses, costs, anti-patterns. It
+   registered in OpenCode live, no restart.
