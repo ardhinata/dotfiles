@@ -22,6 +22,7 @@ methodology.
 |------|------|------------------|----------------------|-------------|
 | 2026-12-01 | native OpenCode webfetch | 2.5 | 25 | [results/2026-12-01-webfetch-native.md](results/2026-12-01-webfetch-native.md) |
 | 2026-12-01 | firecrawl CLI v1.30.0 | 3.8 | 29 | [results/2026-12-01-firecrawl.md](results/2026-12-01-firecrawl.md) |
+| 2026-12-01 | parallel-cli (Parallel AI) | 1.0 | 5 | [results/2026-12-01-parallel-cli.md](results/2026-12-01-parallel-cli.md) |
 
 OpenWrt now runs the Anubis JS challenge, so no plain-HTTP fetch tool reads
 it. See the results file.
