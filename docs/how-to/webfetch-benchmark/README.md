@@ -30,6 +30,23 @@ methodology.
 OpenWrt now runs the Anubis JS challenge, so no plain-HTTP fetch tool reads
 it. See the results file.
 
+## Command recipes (2026-12-01 suite)
+
+The exact commands behind the six runs. Install and auth marked (user)
+were already in place before the run.
+
+| Tool | Install | Auth setup | Fetch command |
+|------|---------|------------|---------------|
+| webfetch | built into OpenCode | none | `webfetch <url>` (harness tool, not a CLI) |
+| firecrawl | (user) | stored credentials, 1,001 credits | `firecrawl scrape <url>` |
+| parallel-cli | (user) | stored OAuth credentials | `parallel-cli fetch --full-content <url>` — the default mode returns a ~400-char teaser |
+| tavily | `bun add -g @tavily/cli` | stored key in `~/.tavily/config.json` | `tvly extract --format markdown <url>` |
+| tinyfish | (user, `~/.bun/bin/tinyfish`) | stored key, `tinyfish auth` shows it | `tinyfish fetch content get --format markdown <url>` — output is JSON; read the `text` field |
+| jina | (user, `~/.local/bin/jina`) | `eval "$(shellx env JINA_API_KEY)"` per run | `jina read <url>` |
+
+Every fetch ran one URL at a time, timed with `time`, and saved to
+`results/raw/<url-slug>.<tool>.md` (or `.json` for tinyfish).
+
 ## Suite summary (2026-12-01)
 
 Six tools, one methodology, six target pages. Ranked by mean score:
