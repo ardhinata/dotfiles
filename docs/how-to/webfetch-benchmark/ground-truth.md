@@ -6,7 +6,7 @@ collapsing runs of whitespace; case and punctuation matter.
 
 | # | URL | Class | Excerpts (5) |
 |---|-----|-------|--------------|
-| 1 | openwrt.org `sqm-details` | Wiki, static, dense prose | `CAKE deals with traffic classification by dividing it up into priority tins` · `a single Netflix stream to one internal computer gets the same bandwidth as a single BitTorrent stream` · `packet-backspill` · `diffserv3` · `per-host fairness` |
+| 1 | openwrt.org `sqm-details` | Wiki, DokuWiki, Anubis JS challenge | `CAKE deals with traffic classification by dividing it up into priority tins` · `a single Netflix stream to one internal computer gets the same bandwidth as a single BitTorrent stream` · `packet-backspill` · `diffserv3` · `per-host fairness` |
 | 2 | wiki.archlinux.org `Dm-crypt/System_configuration` | Wiki, static, code + tables | `x-initrd.attach` · `HOOKS=(base udev autodetect microcode modconf kms keyboard keymap consolefont block encrypt lvm2 filesystems fsck)` · `hook, dracut and Booster` · `The kernel parameters you need to specify depend on whether` · `non-root mounts only` |
 | 3 | learn.sparkfun.com DIY GNSS reference station | Tutorial, JS-heavy | `Use STRSVR as the Server and RTK2GO as a Caster` · `Example14_NTRIPServer` · `within 10km of your base` · `We recommend SW Maps heartily` · `the port is almost always 2101` |
 | 4 | strandsagents.com `memory/managing-memory` | Docs, Astro/Starlight | `memory is the one that crosses sessions` · `BedrockKnowledgeBaseStore` · `add_tool_config=True` · `runs every 5 turns by default` · `without replaying past conversations` |

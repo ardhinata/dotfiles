@@ -41,7 +41,9 @@ Add a new URL by giving it a class and five excerpts in ground-truth.md.
    punctuation matter. Record `n/5`.
 4. Junk scan on the output. Count occurrences of each junk signal:
    navigation crumbs, cookie or newsletter banners, script or style residue,
-   repeated sidebar text, image URLs left as bare links, truncated sections.
+   repeated sidebar text, bare image links, and truncated sections. Count a
+   conversion artifact such as a leaked `jsCopy` label as a junk signal
+   too.
 5. Structure check. For each URL answer three questions: are the headings
    hierarchical, are code blocks fenced, are tables intact.
 6. Fill one row of the scoring table below, then write the results file.
@@ -85,6 +87,10 @@ file quotes only samples.
 ## Fairness rules
 
 - Fetch all tools for one comparison in the same week. Sites change.
+- Record the cache and cost state of each tool. A latency from a cache is
+  not a network latency, and a credit cost is part of the result. The
+  Firecrawl CLI run of 2026-12-01 is the example. Its `--max-age` option can
+  return cached content, and each scrape cost one credit.
 - Same output format for every tool: markdown.
 - Do not tune per-URL options (readability flags, selectors) unless the tool
   runs one "tuned" pass in addition to the default pass.
