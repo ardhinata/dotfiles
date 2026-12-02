@@ -7,6 +7,7 @@ machine.
 
 | Guide | Covers |
 |---|---|
+| [Add a shellx environment variable to the shells](add-a-shellx-env-var.md) | Add one API key from the shellx store to the user shell and to the shell that OpenCode starts. |
 | [Embedding dimensions proxy deployment](embedding-dimensions-proxy-deployment.md) | Install the local embeddings proxy on Linux and macOS, start it as a user service, and point Magic Context and AFT at it. |
 | [Web fetch benchmark](webfetch-benchmark/README.md) | A reusable kit to benchmark any URL-to-text fetch tool against the native OpenCode webfetch, with per-URL excerpt ground truth and per-tool result files. |
 | [Prezto modules per operating system](prezto-modules-per-os.md) | Which prezto modules each operating system loads, which ones it skips, and how a change reaches the shell. |
