@@ -101,7 +101,7 @@
     "max_input_tokens": 480,
   },
   "rerank": {
-    "backend": "remote",
+    "provider": "remote",
     "model": "mongodb/rerank-3-lite",
     "endpoint": "https://openrouter.ai/api/v1",
     "api_key": "{env:OPENROUTER_API_OPENCODE_INDEX}",
