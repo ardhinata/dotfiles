@@ -121,6 +121,25 @@ built-in limits on this host:
 configuration. `gpgconf --kill gpg-agent` ends the agent. The next use starts
 a fresh agent with an empty cache.
 
+## Confirmed on 2026-12-03
+
+Measured again on this host with gnupg 2.4.9, against a throwaway agent with
+its own `GNUPGHOME`.
+
+- `ssh-add -d <file.pub>` and `ssh-add -D` are no-ops. Both print a success
+  line. The identity stays in `ssh-add -l`, stays in
+  `keyinfo --ssh-list`, stays in `private-keys-v1.d`, and its `sshcontrol`
+  line stays.
+- The `sshcontrol` line is the switch for a key that `ssh-add` added. A
+  keygrip prefixed with `!` makes `ssh-add -l` report no identities. The
+  `Use-for-ssh` attribute alone does not hide such a key.
+- `keyattr <keygrip> Use-for-ssh: false` returns `OK`, and the key leaves
+  `keyinfo --ssh-list` once no `sshcontrol` line points at it.
+- `delete_key <keygrip> --force` asks the pinentry program to confirm. With
+  no terminal the agent returns `ERR 83886179 Operation cancelled` and the
+  key stays. `gpg-connect-agent updatestartuptty /bye` in the same terminal
+  makes the prompt appear.
+
 ## Re-verify
 
 Re-verify after a gnupg upgrade. The agent command set changes between

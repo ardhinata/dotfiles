@@ -73,6 +73,7 @@ More than one agent works on this repo. The global rules and skills reach nine h
 - **`README.md`** — human-facing project overview, features, installation, usage, contributing
 - **shellx design and limits** (crypto, JSONC format, export and import, threat model): `dot_shell/helper/.help/` (source-only)
 - **Adding a shellx environment variable** (the loader, the store per machine, the user shell, and the shell OpenCode starts): `docs/how-to/add-a-shellx-env-var.md`
+- **Changing or removing the key registered in the gpg-agent** (the three places a key lives, the commands that work, and the ones that only report success): `docs/how-to/gpg-agent-ssh-key.md`
 - **Embedding dimensions proxy deployment** (Linux systemd, macOS launchd, client config, multi-OS templating notes): `docs/how-to/embedding-dimensions-proxy-deployment.md`
 - **OpenCode TUI GPU load in Zed** (the streaming-driver measurement, why the fps lever does not exist, and the ranked workarounds): `docs/reports/2026-11-07-opencode-tui-gpu-load-in-zed.md`
 - **OpenCode automations and orchestrator capability map** (the `/automation` verbs, the two prompt targets, the permission gates, and the v2.4.3 feature surface for a mixed-model subagent fleet): `docs/reports/2026-11-30-opencode-automation-command.md`, `docs/reports/2026-11-30-opencode-orchestrator-capability-map.md`, and `.agents/docs/cache/opencode-harness/2026-11-30-orchestrator-capability-map.md`
