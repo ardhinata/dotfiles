@@ -36,12 +36,10 @@ Three layers, loaded in this order:
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-Authoritative evidence: the 2026-08-08 research notes
-`~/Playground/backup/2026-10-24-kilo-teardown/shared-context-worktree/notes/2026-08-08-zsh-stack-research-{zgenom,prezto,p10k}.md`.
-Those notes live outside the dotfiles repository and outside version control,
-so they do not exist on a fresh machine. The in-repository sources for the
-same facts are `dot_zshrc.tmpl`, `dot_shell/zsh/00-before-zgenom.zsh`, and
-`dot_shell/zsh/12-gpg.zsh`, all of which this skill cites by content.
+The in-repository sources for these facts are `dot_zshrc.tmpl`,
+`dot_shell/zsh/00-before-zgenom.zsh`, and `dot_shell/zsh/12-gpg.zsh`, all of
+which this skill cites by content. The `dot_*` names are chezmoi source-tree
+names; the deployed copies are their `~/.` equivalents.
 
 **Scope.** This skill documents the **machine's** zsh stack. The deployed
 artifacts (`~/.zshrc`, `~/.p10k.zsh`, `~/.shell/zgenom`) are machine-global.
@@ -54,7 +52,7 @@ still needs this skill.
 
 ## zgenom (plugin manager)
 
-Repo: `jandamm/zgenom` (commit `d99d5dc` cloned 2026-08-08).
+Repo: `jandamm/zgenom`.
 
 ### Project config (where set)
 
@@ -106,7 +104,7 @@ Repo: `jandamm/zgenom` (commit `d99d5dc` cloned 2026-08-08).
 
 ## prezto (zsh config framework)
 
-Repo: `sorin-ionescu/prezto` (commit `cff2d018` cloned 2026-08-08).
+Repo: `sorin-ionescu/prezto`.
 
 ### Bootstrap (`init.zsh:74-158`)
 
@@ -138,9 +136,9 @@ The key table is in `references/prezto-zstyle-api.md`. Read it when you need the
 
 ### Per-module notes (only what this project loads)
 
-The module list is per operating system. `dot_zshrc.tmpl` renders the
-common modules, then the macOS or the Linux ones. The full reasoning is
-in `docs/how-to/prezto-modules-per-os.md`.
+The module list is per operating system. `dot_zshrc.tmpl` renders the common
+modules, then the macOS or the Linux ones. That template is the source of
+truth for the list and its order.
 
 - **environment** — sets `INTERACTIVE_COMMENTS`, `COMBINING_CHARS`, `RC_QUOTES`. `unsetopt MAIL_WARNING`. `stty -ixon`. Jobs opts. Termcap colors when `environment:termcap color`. **Source of `setopt INTERACTIVE_COMMENTS` (`environment/init.zsh:35`)** — the load-bearing reason `dot_zshrc:57` re-loads it explicitly when `ZGEN_PREZTO_LOAD_DEFAULT=0`.
 - **terminal** — sets the window and tab titles. Guarded by `$TERM != dumb|linux|*bsd*|eterm*`. Knows about Apple Terminal. `dot_zshrc:58`.
@@ -198,7 +196,7 @@ different line than the Linux block.
 
 ## powerlevel10k (prompt)
 
-Repo: `romkatv/powerlevel10k` (commit `9253fb1` cloned 2026-08-08).
+Repo: `romkatv/powerlevel10k`.
 
 ### Three layers
 

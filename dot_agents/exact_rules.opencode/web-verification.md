@@ -15,5 +15,5 @@ the search first, then verify the result on this machine.
 Check the CLI first: `webfetch` is the weak default (no main-content
 extraction, no JavaScript rendering, no Anubis support). For any web page
 fetch, load the `web-fetch` skill (`~/.agents/skills/web-fetch/`) and run its
-first recipe, `tinyfish fetch content get --format markdown <url>`, before
-touching `webfetch`. Use `webfetch` only when no fetch CLI is installed.
+rank-1 recipe before touching `webfetch`. Use `webfetch` only when no fetch CLI
+is installed.

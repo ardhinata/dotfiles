@@ -23,4 +23,4 @@ The cache is **tracked** in this repo, so a fresh clone inherits the entries. Ke
 
 ## Reference
 
-Authoritative tool-selection and cache-use guidance: `~/.agents/rules/web-verification.md` (loaded globally on every session). Canonical placement and naming: the `project-layout` skill.
+Authoritative tool-selection and cache-use guidance: the global `web-verification` rule, when the setup provides one. Canonical placement and naming: the `project-layout` skill.

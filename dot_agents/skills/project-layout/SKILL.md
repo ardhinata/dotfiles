@@ -138,7 +138,7 @@ The cache lives at `.agents/docs/cache/` (sibling of `.agents/docs/` for non-cac
 .agents/docs/cache/<topic>/YYYY-MM-DD-<short-slug>.md
 ```
 
-A `README.md` index is **required** at `.agents/docs/cache/README.md` (and recommended per topic), with relative links listing every entry (topic, source, capture date, freshness note). Cache entries are tracked in git so a fresh clone inherits them. The cache is never deployed — the repo-root `.agents/` tree does not reach `$HOME`. See `references/knowledge-cache.md` in the `project-context` skill for authoring rules (date tag, source, freshness note).
+A `README.md` index is **required** at `.agents/docs/cache/README.md` (and recommended per topic), with relative links listing every entry (topic, source, capture date, freshness note). Cache entries are tracked in git so a fresh clone inherits them. See `references/knowledge-cache.md` in the `project-context` skill for authoring rules (date tag, source, freshness note).
 
 ## Generated content
 
@@ -179,11 +179,11 @@ All three are date-tagged under the same `YYYY-MM-DD-<slug>.md` pattern. Only th
 
 The canonical tree is a default, not a rule. Acceptable deviations include:
 
-- **Existing project** — do not retrofit a tree into a repo that already has a working layout. Document the deviation in the project's `AGENTS.md` → Pointers and move on.
+- **Existing project** — do not retrofit a tree into a repo that already has a working layout. Retrofitting churns every path for no gain. Document the deviation in the project's `AGENTS.md` → Pointers and move on.
 - **Monorepo** — each package may carry its own `AGENTS.md` (closest-to-file wins) but the top-level `.agents/` is shared.
 - **Polyglot tooling** — extra vendor directories are fine if they have their own root symlink back to `.agents/<vendor>/`.
 
-When the deviation is structural (a path that contradicts the tree), surface it to the user. Use the harness's question tool, or plain text. Do not silently leave the layout half-canonical.
+When the deviation is structural (a path that contradicts the tree), surface it to the user. Use the harness's question tool, or plain text. Do not silently leave the layout half-canonical: the next agent cannot tell which path is the source of truth.
 
 ## References
 

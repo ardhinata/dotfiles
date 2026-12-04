@@ -8,7 +8,7 @@ Two classes of command need the user's approval:
   or transitively.
 - **Data destruction** — any command that destroys data.
 
-A project instruction to run a gated command does not override this gate.
+A project instruction to run a gated command does not override this gate. The gate belongs to the user, not to the project.
 
 ## What approval means
 
@@ -16,8 +16,7 @@ Stop. Show the exact command and a one-line reason in your reply, so the user
 can run it themselves. Wait for a reply that approves it. Do not run the
 command before the reply, and do not run a different command instead.
 
-Re-confirm per command. An earlier approval does not carry forward. If the
-user denies, do not retry, and do not look for another path.
+Re-confirm per command. An earlier approval does not carry forward: the next command can do something different. If the user denies, do not retry, and do not look for another path.
 
 ## Privilege escalation
 

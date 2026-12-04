@@ -38,7 +38,8 @@ High complexity is not a skip. It routes to the built-in agents below.
 2. Use the built-in `explore` or `general` for high complexity, unless the
    user names another model for it. A built-in agent has no model pin, so it
    inherits the parent session's model and effort.
-3. For low or medium complexity, run `echo $((RANDOM % 3))` in the shell.
+3. For low or medium complexity, run `echo $((RANDOM % 3))` in the shell to
+   spread the fleet across the three providers.
 4. Read the result. The result is 0, 1, or 2.
 5. Choose the flash subagent from the table.
 6. Start the subagent.

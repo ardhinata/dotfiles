@@ -142,7 +142,7 @@ gh api repos/owner/repo/rulesets --input rulesets.json --method PUT
 - **Always** add `--json` + `--jq` for anything downstream consumes. Default text output is for humans and can change between releases.
 - **Always** pass `--limit` explicitly on `list`/`search` commands when you need a specific cap. The default is 30.
 - **Prefer** `gh api` over `curl` for github.com — it inherits auth, host, and tokens correctly.
-- **Prefer** `gh search` over GitHub's web UI for filtering through the agent.
+- **Prefer** `gh search` over GitHub's web UI for filtering through the agent: it returns structured results and honours the token scopes.
 - **Detect** silent pagination truncation: `gh api ... --paginate --slurp` returns one big array. Without `--slurp` the default is to print only the last page.
 - **Exit codes**: `0` ok, `1` failure, `2` cancelled, `4` auth required. Check `gh help exit-codes` when scripting.
 
@@ -155,7 +155,7 @@ gh api repos/owner/repo/rulesets --input rulesets.json --method PUT
 - ❌ Echoing `gh auth token` in logs or responses — it is a credential.
 - ❌ Skipping `gh auth status` when a command fails with `401`/`403`. The failure is usually a scope, not a bug.
 - ❌ Writing `gh pr create` with `--title`/`--body` from `printf` heredocs that contain backticks — use `--body-file` or `--body "$VAR"` to avoid shell expansion.
-- ❌ Reading encrypted secrets out of `dot_ssh/keys/`, `.encryption_keys/`, or age-encrypted files to pass to `gh secret set`. Read from the live secret store instead, or ask the user to provide the value.
+- ❌ Reading a secret out of an encrypted store, a private key file, or a password-manager dump to pass to `gh secret set`. Read from the live secret store instead, or ask the user to provide the value.
 
 ## Quick Decision Cheatsheet
 
@@ -173,9 +173,9 @@ gh api repos/owner/repo/rulesets --input rulesets.json --method PUT
 
 ## Cross-References
 
-- For text rendering (TUI / output formatting): use `gh issue/pr view --comments` not web scraping.
-- For chezmoi templating that involves GitHub refs: combine with the `chezmoi` skill.
-- For shell-side scripting helpers: read the `fnm` note in the `runtime-tools` rule when any Node tooling is in the chain.
+- For text rendering (TUI / output formatting): use `gh issue/pr view --comments`, not web scraping.
+- For a templated source tree that generates GitHub refs, combine with the dotfile-manager or template skill the project provides, when one exists.
+- For Node tooling in the chain, read the project's own runtime-version file (`.node-version`, `.nvmrc`, or `package.json#engines.node`).
 
 ## Pointers
 

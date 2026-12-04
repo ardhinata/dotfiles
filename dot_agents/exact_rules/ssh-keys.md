@@ -23,17 +23,14 @@ Only `~/.ssh/config`, `~/.ssh/config.d/`, `~/.ssh/agent-keys/`,
 `~/.ssh/known_hosts`, and `~/.ssh/known_hosts.d/` may be read. Every other
 path under `~/.ssh/` is secret, including `authorized_keys`, private keys
 (`id_*`, `*.pem`, `keys/`), their `.pub` siblings, agent sockets, and CA
-files. Do not list `~/.ssh/` as a first step before deciding what to read.
+files. Do not list `~/.ssh/` as a first step before deciding what to read: a
+listing shows secret filenames and tempts a read.
 
 ## The agent
 
-All SSH credentials live in `gpg-agent --enable-ssh-support`, not OpenSSH
-`ssh-agent`. "The agent" means gpg-agent. Smartcard keys are added
-implicitly, so do not list them.
+SSH credentials live in `gpg-agent --enable-ssh-support`, not OpenSSH
+`ssh-agent`. Ask the agent for the identity (`ssh-add -l`), never the key
+file.
 
-Ask the agent about a usable identity, never the key file: `ssh-add -l` for
-fingerprints, `gpg --list-keys --with-keygrip` for keygrips, and
-`gpgconf --list-dirs agent-ssh-socket` for the socket path.
-
-Load the `ssh` skill for the key creation procedure, key selection, key
-lifetimes, and live output over ssh.
+Load the `ssh` skill for the agent socket, key selection, key lifetimes, key
+creation, and live output over ssh.

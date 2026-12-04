@@ -46,10 +46,9 @@ with an empty `/etc/containers/nodocker` file.
 | Case | Action |
 |---|---|
 | `docker` is a Podman shim | **Use `podman` natively.** Drop the indirection. Prefer OCI image references (`quay.io`, `ghcr.io`, `registry.access.redhat.com`) over `docker.io` unless Docker Hub is explicitly required. |
-| `docker` is the real Docker engine | **Ask the user** which tool to use for this containerization task. Do not guess. |
+| `docker` is the real Docker engine | **Ask the user** which tool to use for this containerization task. Do not guess: the choice changes every later command and the files you produce. |
 
-Cache the user's choice for the rest of the session on this project.
-Re-ask only if the toolchain changes or the user revokes the preference.
+Cache the user's choice for the rest of the session on this project, so you do not ask the same question on every command. Re-ask only if the toolchain changes or the user revokes the preference.
 
 ## Compose variant cheat sheet
 
@@ -119,7 +118,7 @@ recommend one of:
 - **Podman** — daemonless, rootless by default, drop-in Docker-CLI compatible.
 - **Docker** — Docker Desktop (macOS / Windows) or Docker Engine (Linux).
 
-Ask the user which one they prefer. **Do not run the installer.**
+Ask the user which one they prefer. **Do not run the installer**: it changes the host, and the user owns that decision.
 Surface the install command only after the user confirms.
 
 If the project has no container artifacts, this section is a no-op —

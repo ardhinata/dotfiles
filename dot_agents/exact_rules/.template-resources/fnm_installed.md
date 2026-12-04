@@ -1,7 +1,6 @@
 Node.js work requires `fnm`. Use `fnm`, never `nvm`, `n`, or `volta`.
 
-The user's interactive shell switches the Node version on `cd`, because
-`dot_shell/zsh/10-common-export.zsh` runs `fnm env --use-on-cd`. The agent's
+The user's interactive shell switches the Node version on `cd`, because the zsh init chain runs `fnm env --use-on-cd`. The agent's
 tool shell does not: it runs a fresh non-interactive bash. In a project with a
 `.node-version`, `.nvmrc`, or `package.json#engines.node` file, run
 `fnm use --install-if-missing` before the first `node`, `npm`, `npx`, `pnpm`,

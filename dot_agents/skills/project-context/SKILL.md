@@ -38,9 +38,9 @@ Note: OpenCode does not expand `@file` references inside `AGENTS.md`. Use the `i
 | Context files raise inference cost without reliably improving task success | Gloaguen and others, arXiv:2602.11988 |
 | AGENTS.md cuts agent runtime and output tokens at equal task completion | Lulla and others, arXiv:2601.20404 |
 
-The two studies measure different things, so they do not conflict. Lulla and others measured efficiency for Codex: curated `AGENTS.md` cut the median runtime by 28.64% and the output tokens by 16.58%. They did not measure task success at all. Gloaguen and others measured task success and cost across four agents: the files produced no significant gain, and they raised inference cost by over 20%. Developer-written files beat generated ones by 7%. A context file can make an agent faster without making it more correct.
+The two studies measure different things, so they do not conflict. One measures efficiency; the other measures task success and cost. A context file can make an agent faster without making it more correct. Developer-written files beat generated ones.
 
-The Matt Nigh analysis covered Copilot custom-agent personas in `.github/agents/`, not repository-root `AGENTS.md` context files. The transfer to a root `AGENTS.md` is reasonable, but the post is not a study of that file.
+The Matt Nigh analysis covers Copilot custom-agent personas, not root `AGENTS.md` files. Treat the transfer as reasonable, not proven.
 
 **House style.** No external standard covers these — cite them as this
 project's conventions:
@@ -133,7 +133,7 @@ Per the [agents.md spec](https://agents.md): `README.md` is for humans (quick st
 
 README scope, per [GitHub Docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes): what the project does, why it is useful, how users get started, where users get help, and who maintains and contributes. The [jehna template](https://github.com/jehna/readme-best-practices) adds license, links, and the section set: Installing, Initial Configuration, Developing, Building, Deploying, Features, Configuration, Contributing, Links, Licensing. Keep it concise — longer material belongs in `docs/` or a wiki, not the README.
 
-If `README.md` is missing, suggest the GitHub five-question template (`what / why / how / help / maintainers`) plus a license pointer. Never duplicate README content into `AGENTS.md`. Reference it instead, and use relative Markdown links so the relationship survives clones.
+If `README.md` is missing, suggest the GitHub five-question template (`what / why / how / help / maintainers`) plus a license pointer. Never duplicate README content into `AGENTS.md`. A second copy drifts from the README and costs context. Reference it instead, and use relative Markdown links so the relationship survives clones.
 
 ### Phase 3: Vendor directory unification
 
@@ -154,17 +154,17 @@ vendor config.
 
 ### Phase 4: Rules and skills integration
 
-Keep harness-specific content in `.agents/<vendor>/` (or `.<vendor>/` if not yet unified), not in `AGENTS.md`. Add a pointer rule for deep docs. Ensure the harness config lists `~/.agents/rules/*.md` under `instructions`. Create skills for reusable domain patterns (custom build pipelines, proprietary protocols, specialized test setups).
+Keep harness-specific content in `.agents/<vendor>/` (or `.<vendor>/` if not yet unified), not in `AGENTS.md`. Add a pointer rule for deep docs. If the harness loads global rules from a directory, list that directory under its `instructions` setting. Create skills for reusable domain patterns (custom build pipelines, proprietary protocols, specialized test setups).
 
 ## AGENTS.md template
 
-Use the template at [`assets/templates/agents.md`](assets/templates/agents.md) when suggesting or drafting a new `AGENTS.md`. Drop sections that do not apply. Fill every line from Phase 0 extraction — never from imagination. Do **not** add a "Project structure" or "Architecture overview" section. Agents navigate the tree themselves, and redundant context measurably increases inference cost without reliably improving task success (Gloaguen and others, arXiv:2602.11988).
+Use the template at [`assets/templates/agents.md`](assets/templates/agents.md) when suggesting or drafting a new `AGENTS.md`. Drop sections that do not apply. Fill every line from Phase 0 extraction — never from imagination. Do **not** add a "Project structure" or "Architecture overview" section. Agents navigate the tree themselves, and redundant context measurably increases inference cost without reliably improving task success.
 
 Use the **3-tier Boundaries** (`✅ Always` / `⚠️ Ask first` / `🚫 Never`). It is the pattern the GitHub Copilot analysis of 2,500+ `agents.md` files found in the best-performing ones (Matt Nigh, github.blog, Nov 2025). The Boundaries section also includes a placeholder `✅ Always` line for **recreating the vendor symlink on fresh clones** (see Phase 3). Use **exact command flags** in the Commands section: `pnpm vitest run -t "name pattern"` is more useful than `pnpm test`. One real code snippet for style beats three paragraphs of style description.
 
 ## Knowledge cache
 
-If the project has no knowledge cache, create one with a `README.md` index and reference the cache path from `AGENTS.md` → `Pointers`. For canonical placement, subrole, and naming convention see the `project-layout` skill. For authoring rules (date tag, source, freshness note) see `references/knowledge-cache.md`. For the write-trigger see the global rule `~/.agents/rules/web-verification.md`.
+If the project has no knowledge cache, create one with a `README.md` index and reference the cache path from `AGENTS.md` → `Pointers`. For canonical placement, subrole, and naming convention see the `project-layout` skill. For authoring rules (date tag, source, freshness note) see `references/knowledge-cache.md`. For the write-trigger see the global `web-verification` rule, when the setup provides one.
 
 ## Writing rules
 

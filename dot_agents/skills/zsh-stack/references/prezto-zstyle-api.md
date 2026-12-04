@@ -1,6 +1,6 @@
 # Prezto zstyle API
 
-Reference table for the `zstyle` keys this project reads. Read this when
+Reference table for the `zstyle` keys the dotfiles zsh stack reads. Read this when
 you need the exact key name, its effect, or where prezto reads it.
 
 Format: `zstyle ':prezto:module:<name>[:<subkey>]' <key> <value>`. Under zgenom: `zgenom prezto <name>[:<subkey>] <key> <value>`. A literal `'*'` module maps to `:prezto:*` (global).

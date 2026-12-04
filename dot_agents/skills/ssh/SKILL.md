@@ -138,11 +138,6 @@ Host * !some.host.example
     IdentityFile ~/.ssh/keys/default.key.pub
 ```
 
-Full write-up with the source references and the other options. The path is
-relative to the dotfiles repository, so it does not exist on a host without a
-clone:
-`.agents/docs/cache/ssh/2026-10-29-ssh-identity-try-order.md`.
-
 ## Reading keys safely
 
 Only these paths may be read:

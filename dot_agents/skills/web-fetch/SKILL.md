@@ -64,11 +64,11 @@ jina read <url>
 parallel-cli extract <url> --full-content --max-age-seconds 600 --timeout-seconds 120 --disable-cache-fallback --json
 ```
 
-`tinyfish` cannot pass Anubis, and a live fetch does not help. On 2026-12-04
-`ttl: 0` and the maximum timeout both returned the challenge page, and the CLI
-has no `ttl` flag. `jina read` cannot pass Anubis either, because the CLI sends
-a fixed header set with no `X-No-Cache` and no `X-Timeout`. A retry with the
-same command on an Anubis page returns the same challenge page.
+`tinyfish` cannot pass Anubis, and a live fetch does not help: `ttl: 0` and
+the maximum timeout both returned the challenge page, and the CLI has no `ttl`
+flag. `jina read` cannot pass Anubis either, because the CLI sends a fixed
+header set with no `X-No-Cache` and no `X-Timeout`. A retry with the same
+command on an Anubis page returns the same challenge page.
 
 `parallel-cli` passes Anubis, and it serves cached content. The API raises
 `max_age_seconds` to a minimum of 600, so no request forces a live fetch. Keep
@@ -80,7 +80,7 @@ challenge page comes back.
 | Rank | Tool | Use it for | Cost |
 |---|---|---|---|
 | 1 | `tvly extract` | Default. Cleanest markdown, fastest, passes Anubis. | No usage readout |
-| 2 | `firecrawl scrape` | JavaScript pages, a missing section, a challenge page. | 1 credit per scrape, 990 of 1,000 left (2026-12-04) |
+| 2 | `firecrawl scrape` | JavaScript pages, a missing section, a challenge page. | 1 credit per scrape |
 | 3 | `tinyfish fetch content get` | Tab fences and JS-heavy docs. Anubis blocks it. | $0 on the Hobby plan |
 | 4 | Jina reader curl | Prose only, after the first three. Passes Anubis keyless. | Keyless, rate-limited |
 | 5 | `parallel-cli extract --json` | Full page text from a cached or live source. | Credit per call |
@@ -97,8 +97,7 @@ challenge page comes back.
 
 ## Sources
 
-Benchmark kit and scores: `docs/how-to/webfetch-benchmark/` in the dotfiles
-repo. Decision history: `docs/reports/2026-12-01-webfetch-cli-upgrade.md`.
-Anubis re-verification: `docs/how-to/webfetch-benchmark/results/2026-12-04-anubis-reverify.md`.
-Planned: a unified bridge CLI will replace the per-CLI recipes in this
-skill. Until it exists, the commands above are the interface.
+The scores come from a local benchmark of these five CLIs against a fixed page
+set that includes Anubis-fronted and JavaScript-heavy pages. Re-measure before
+you rely on a rank or a cost figure. A unified bridge CLI is planned to replace
+the per-CLI recipes; until it exists, the commands above are the interface.
