@@ -80,9 +80,9 @@ One file per tool: `results/<YYYY-MM-DD>-<tool-slug>.md`. It holds:
 3. A verdict paragraph: where the tool wins, where it fails, one-line
    recommendation.
 
-Keep raw output on disk for CLI tools (`results/raw/<tool>-<url-slug>.md`).
-The harness `webfetch` tool retains raw output in its own storage. The results
-file quotes only samples.
+Do not keep raw output in the repo. The 2026-12-01 raw corpus was pruned on
+2026-12-04. The harness `webfetch` tool retains raw output in its own storage.
+The results file quotes only samples.
 
 ## Fairness rules
 

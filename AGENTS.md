@@ -13,11 +13,10 @@ Personal dotfiles managed with Chezmoi v2.70.4+, age encryption for secrets, Zsh
 - **Global rules and skills**: `dot_agents/` (deployed to `~/.agents/`)
 
 ## Commands
-- `chezmoi apply` — apply changes, and add `--dry-run` to preview
-- `chezmoi diff` — show unapplied changes
+- `chezmoi diff` — show unapplied changes. An empty diff means the target is in sync.
+- `chezmoi cat <absolute-target>` — render one managed target. Write it to a temp file in the same directory, then `mv` the temp file over the target, so a symlink is replaced and not followed. This is the only way to write a target here.
 - `chezmoi edit ~/.<file>` — edit managed file in source dir
 - `chezmoi add ~/.<file>` — add new file to management
-- `chezmoi update` — pull + apply
 - `chezmoi re-encrypt` — re-encrypt all age files after adding a recipient key
 - `bash .help/fetch_current_docs.sh` — refresh local chezmoi + sprig API docs
 
@@ -35,8 +34,8 @@ More than one agent works on this repo. The global rules and skills reach nine h
 - **Carry the evidence.** A written fact names the file, the command, or the URL that proves it.
 
 ## Testing rules
-- Always run `chezmoi diff` before applying to verify expected output.
-- After `chezmoi re-encrypt`, run `chezmoi apply --dry-run` first to catch decryption failures.
+- Run `chezmoi diff` before deploying a target. An empty diff means the target is in sync.
+- After `chezmoi re-encrypt`, run `chezmoi diff` to catch decryption failures. It renders every target and writes nothing.
 - After a change under `dot_shell/helper/`, run the stdlib test suites and the linter:
   - `python3 dot_shell/helper/test_shellx.py`
   - `python3 dot_shell/helper/test_embedding_dimensions_proxy.py`
@@ -44,7 +43,7 @@ More than one agent works on this repo. The global rules and skills reach nine h
 - After a change under `dot_shell/env/`, run `bash .shell_helper/test_shellx_env.sh`
 - The secret gate runs as a `pre-push` hook in `.githooks/`. A fresh clone activates it once with `git config core.hooksPath .githooks`. Run the full-history audit with:
   - `gitleaks git -c .help/gitleaks.toml --redact -v --log-opts=--all .`
-- **Never aim a *test* apply at `$HOME`.** A `chezmoi apply` meant for a throwaway sandbox once landed on the real home (2026-11-09 post-mortem) because a typo'd `destDir` key was silently ignored. When testing chezmoi behaviour, set `HOME` to a scratch dir and confirm with `chezmoi source-path`. A normal deployment is an ordinary `chezmoi apply` and follows the approval gate in `dot_agents/exact_rules/approval-gates.md`.
+- **Never aim a *test* apply at `$HOME`.** A `chezmoi apply` meant for a throwaway sandbox once landed on the real home (2026-11-09 post-mortem) because a typo'd `destDir` key was silently ignored. When testing chezmoi behaviour, set `HOME` to a scratch dir and confirm with `chezmoi source-path`. A deployment writes one target through `chezmoi cat` and `mv`, and follows the approval gate in `dot_agents/exact_rules/approval-gates.md`.
 
 ## Boundaries
 ### ✅ Always
@@ -63,6 +62,7 @@ More than one agent works on this repo. The global rules and skills reach nine h
 - Structural changes to the source directory layout
 
 ### 🚫 Never
+- Run `chezmoi apply` or `chezmoi update` in this repo. Both write to `$HOME`. Use the `chezmoi cat` and `mv` procedure in Commands.
 - Read or include content from encrypted files. The patterns are listed in `.agents/rules/chezmoi-source-project.md`
 - Commit plaintext secrets, keys, tokens, or credentials
 - Encrypt a file without running `chezmoi re-encrypt` afterwards
@@ -78,6 +78,7 @@ More than one agent works on this repo. The global rules and skills reach nine h
 - **OpenCode TUI GPU load in Zed** (the streaming-driver measurement, why the fps lever does not exist, and the ranked workarounds): `docs/reports/2026-11-07-opencode-tui-gpu-load-in-zed.md`
 - **OpenCode automations and orchestrator capability map** (the `/automation` verbs, the two prompt targets, the permission gates, and the v2.4.3 feature surface for a mixed-model subagent fleet): `docs/reports/2026-11-30-opencode-automation-command.md`, `docs/reports/2026-11-30-opencode-orchestrator-capability-map.md`, and `.agents/docs/cache/opencode-harness/2026-11-30-orchestrator-capability-map.md`
 - **Native orchestrator plan** (the frontier orchestrator, the four worker tiers, the report contract, the watchdog automation, and the stop-and-ask branch): `docs/plans/2026-12-01-native-orchestrator-vulnerability-hunt.md`
+- **Web fetch tool routing** (the rank order of fetch CLIs, which ones pass Anubis, and the scores behind it): `dot_agents/skills/web-fetch/SKILL.md`, `docs/reports/2026-12-01-webfetch-cli-upgrade.md`, and `docs/how-to/webfetch-benchmark/`
 - **Host identity in templates** (the common `.chezmoitemplates/section.tmpl` helper, the `h_`/`p_`/`os_`/`_default` lookup order, and the resource directories): `.agents/skills/chezmoi/SKILL.md`. The old hostname router is retired; its record and the shell dispatchers are in `docs/plans/2026-11-09-macos-host-router-and-upstream-apply/`
 - **Identity section includes report and agent brief** (the migration, the verification, and the cross-system handoff): `docs/reports/2026-11-13-identity-section-includes.md` and `.agents/docs/identity-section-includes.md`
 - **macOS host** (the 2026-11-03 portability change, what the macOS host receives, and the open items that still assume Linux): `docs/reports/2026-11-03-macos-host-portability.md` for human readers, `.agents/docs/macos-host-handoff.md` for an agent that works on the macOS host

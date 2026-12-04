@@ -122,6 +122,6 @@ Code or OpenCode release. The 19 audit reports live under
 ## See also
 
 - `docs/plans/2026-10-25-agent-instruction-review/` — the audit this entry
-  came from
+  came from. Removed on 2026-12-04.
 - `.agents/docs/cache/agent-instructions/2026-10-28-harness-rule-discovery.md`
   — the load-path side of the same trade

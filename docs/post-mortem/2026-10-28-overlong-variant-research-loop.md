@@ -234,7 +234,7 @@ Two facts that this list misses came from measuring the transcript.
 
 ## See also
 
-- `docs/plans/2026-10-25-agent-instruction-review/` — the earlier review of the same instruction set, including the contradictions it found
+- `docs/plans/2026-10-25-agent-instruction-review/` — the earlier review of the same instruction set, including the contradictions it found. Removed on 2026-12-04.
 - `~/.agents/rules/ambiguity-resolution.md` — the ask rule that needs a trigger clause
 - `~/.agents/rules/no-progress-stop.md` — the rule that needs a second trigger
 - `~/.agents/rules/local-first.md` — the rule that was loaded but not followed for the cache read

@@ -50,8 +50,9 @@ were already in place before the run.
 | tinyfish | (user, `~/.bun/bin/tinyfish`) | stored key, `tinyfish auth` shows it | `tinyfish fetch content get --format markdown <url>` — output is JSON; read the `text` field |
 | jina | (user, `~/.local/bin/jina`) | `eval "$(shellx env JINA_API_KEY)"` per run | `jina read <url>`. On an Anubis page use the reader curl from [results/2026-12-04-anubis-reverify.md](results/2026-12-04-anubis-reverify.md). |
 
-Every fetch ran one URL at a time, timed with `time`, and saved to
-`results/raw/<url-slug>.<tool>.md` (or `.json` for tinyfish).
+Every fetch ran one URL at a time, timed with `time`. The raw output went to
+`results/raw/`, which was pruned on 2026-12-04. The results files keep the
+quoted samples.
 
 ## Suite summary (2026-12-01)
 

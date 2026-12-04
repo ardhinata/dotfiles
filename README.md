@@ -136,6 +136,9 @@ chezmoi update        # Pull from remote and apply
 chezmoi re-encrypt    # Re-encrypt all age files (after adding a recipient)
 ```
 
+A coding agent working in this repo does not run `chezmoi apply`. It writes one
+target with `chezmoi cat` and `mv`, as described in [`AGENTS.md`](AGENTS.md).
+
 ### Machine profiles
 
 `.chezmoidata.yaml` holds a free-form profile name for the machine. The
