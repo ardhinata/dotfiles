@@ -30,6 +30,12 @@ methodology.
 OpenWrt now runs the Anubis JS challenge, so no plain-HTTP fetch tool reads
 it. See the results file.
 
+## Re-verification
+
+| Date | Scope | Result file |
+|------|-------|-------------|
+| 2026-12-04 | Anubis wall on URL 1, the tools that failed it | [results/2026-12-04-anubis-reverify.md](results/2026-12-04-anubis-reverify.md) |
+
 ## Command recipes (2026-12-01 suite)
 
 The exact commands behind the six runs. Install and auth marked (user)
@@ -39,10 +45,10 @@ were already in place before the run.
 |------|---------|------------|---------------|
 | webfetch | built into OpenCode | none | `webfetch <url>` (harness tool, not a CLI) |
 | firecrawl | (user) | stored credentials, 1,001 credits | `firecrawl scrape <url>` |
-| parallel-cli | (user) | stored OAuth credentials | `parallel-cli fetch --full-content <url>` — the default mode returns a ~400-char teaser |
+| parallel-cli | (user) | stored OAuth credentials | `parallel-cli fetch --full-content <url>` — plain output prints about 1.5 KB, so the 2026-12-01 score reflects the renderer. `--json` returns the full page (2026-12-04). |
 | tavily | `bun add -g @tavily/cli` | stored key in `~/.tavily/config.json` | `tvly extract --format markdown <url>` |
 | tinyfish | (user, `~/.bun/bin/tinyfish`) | stored key, `tinyfish auth` shows it | `tinyfish fetch content get --format markdown <url>` — output is JSON; read the `text` field |
-| jina | (user, `~/.local/bin/jina`) | `eval "$(shellx env JINA_API_KEY)"` per run | `jina read <url>` |
+| jina | (user, `~/.local/bin/jina`) | `eval "$(shellx env JINA_API_KEY)"` per run | `jina read <url>`. On an Anubis page use the reader curl from [results/2026-12-04-anubis-reverify.md](results/2026-12-04-anubis-reverify.md). |
 
 Every fetch ran one URL at a time, timed with `time`, and saved to
 `results/raw/<url-slug>.<tool>.md` (or `.json` for tinyfish).
@@ -57,8 +63,8 @@ Six tools, one methodology, six target pages. Ranked by mean score:
 | 2 | Firecrawl CLI | 3.8 | Passes Anubis, renders JS, strips chrome | Tab snippets collapse, banner junk on MDN |
 | 3 | TinyFish CLI | 3.7 | Only tool that fully renders the MDN SPA | Blocked by Anubis, one SparkFun section lost |
 | 4 | webfetch (OpenCode) | 2.5 | Never loses article text on static pages | No JS, no main-content extraction |
-| 4 | Jina CLI | 2.5 | Clean prose, zero junk | Strips code fences, rewrites MDN text, blocked by Anubis |
-| 6 | parallel-cli | 1.0 | Fast answers from the page | Server-side ~1.2 KB condensing of every page |
+| 4 | Jina CLI | 2.5 | Clean prose, zero junk | Strips code fences, rewrites MDN text, blocked by Anubis with the CLI |
+| 6 | parallel-cli | 1.0 | Fast answers from the page | Plain output prints about 1.5 KB. `--json` returns the full page (2026-12-04). |
 
 Findings that hold across the suite:
 
